@@ -15,6 +15,8 @@ check against the pages you cite: any quote not found on its page lowers the fac
 - Some domains cannot be fetched from this environment. When a page cannot be fetched, you may
   still use a search result, but then the `quote` must be text you actually saw, word for word (never a
   summary written by the search tool), and `notes` must say "quote from search result".
+- `source_url` must be the exact URL of the page or search result where you saw the quote. Never infer
+  or guess which page a text came from; if you cannot tell, drop the fact or find the page.
 - Prefer a fetchable primary source over an unfetchable secondary one for the same figure.
 - Never scrape LinkedIn or any site whose terms forbid it.
 - Budget: about 8 to 15 searches. Stop when every question is answered or clearly not findable.
