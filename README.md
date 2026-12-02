@@ -90,11 +90,46 @@ starters.
 
 ## Sample output
 
-<!-- SAMPLE -->
+First test case, in French: *French furniture mid-cap (≈ €200M revenue) sourcing from China — should it
+move about 30 % of its sourcing to Vietnam?* Full output in
+[examples/furniture-china-plus-one-fr](examples/furniture-china-plus-one-fr) (`brief.html` to read,
+`facts.json` for the 236 sourced facts).
+
+> **GO SOUS CONDITIONS** pour transférer environ 30 % du sourcing vers le Viêt Nam, sous forme de pilote
+> sans entité locale, élargi seulement si le coût rendu est démontré : le pays exporte 11,7 Md USD de
+> meubles en 2025 et le CSIL le classe 2e exportateur mondial (classement contesté par Statista)
+> [CAP-06, CN1-11, CN1-10].
+> - Coût rendu : pas de gain douanier attendu sur la ligne 9403 60 10 […] déjà à 0 % pour toute origine
+>   selon une nomenclature ancienne [TAR-01] ; délais et fret non comparables entre sources […]
+> - Échéance commune à tous les sourcings, Chine comprise : l'EUDR s'applique aux meubles en bois dès le
+>   30 décembre 2026 [REG-21].
+
+In the HTML, each fact id is a link to its source, coloured by confidence (green high, amber medium,
+red low). Annex A shows the scored criteria, annex B the 24 questions research could not answer,
+annex C the contradictions between sources, annex D the reviewer's open notes.
+
+What the checks caught on this run, before any human read it:
+- 5 quotes that were not on their cited page. Two of them hid wrong figures: a setup time of "3–4
+  months" that the page gives as 2–4, and a joint-venture timeline of "12–18 months" that belonged to
+  building a factory. Corrected from the page text.
+- The reviewer found 3 errors in the first draft (a US tariff rate, the EUDR date for small firms, an
+  unsupported "longer transit than China" claim) and 8 warnings; all errors were fixed against the
+  official page.
 
 ## Results
 
-<!-- RESULTS -->
+| Case | Intent | Duration | Searches | Sources (cited / consulted) | Facts | High-confidence cited facts | Quotes verified on page | Gaps | Recommendation |
+|---|---|---|---|---|---|---|---|---|---|
+| Furniture, French mid-cap, China+1 | PRODUCE | 13 min | 130 | 124 / 189 | 236 | 3 % | 9 % | 24 | GO UNDER CONDITIONS |
+
+Read the confidence columns with the verification limit in mind: in the cloud environment used here, only
+about 20 primary-source domains can be fetched, so 169 of 189 sources could not be re-checked and were
+capped at *medium*. The rule is deliberately strict — high confidence is earned, not declared. With open
+network access the same run would be re-checked in full.
+
+Duration covers the whole pipeline from `init` to `render`, research agents running in parallel
+(about 3 minutes for ten sections). Remaining test cases (cosmetics SELL, electronics assembly PRODUCE,
+B2B SaaS SELL) are next.
 
 ## Limitations
 
@@ -108,6 +143,8 @@ starters.
   list of about 20 primary-source domains.
 - **Scores are judgement, the rule is not.** The model's criterion scores cite facts but remain
   judgement calls; the rubric and thresholds are explicit so they can be challenged and changed.
+- **Mixed languages.** In a French brief, the decision annex (criterion names and rationales) is still
+  in English.
 - **No cost figure in Claude Code mode.** The run uses a subscription, so the metrics log duration,
   searches and source quality but not euros per brief. The API engine will add that.
 - **Run-to-run variation.** Two runs on the same question can find different sources. Facts are saved

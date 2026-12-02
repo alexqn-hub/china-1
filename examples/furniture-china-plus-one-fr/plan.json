@@ -1,0 +1,51 @@
+{"sections": [
+ {"section": "CAP", "questions": [
+  {"id": "CAP-Q1", "question": "What were Vietnam's wood and wooden furniture export values in 2024 and 2025, and their growth?", "why": "Scale of the export-oriented furniture industry", "preferred_sources": ["gso.gov.vn", "customs.gov.vn", "vietnamwood.vn"]},
+  {"id": "CAP-Q2", "question": "How many furniture / wood processing enterprises operate in Vietnam, and what share is FDI-owned?", "why": "Depth of the manufacturing base", "preferred_sources": ["gso.gov.vn", "vietnamwood.vn"]},
+  {"id": "CAP-Q3", "question": "What are the main furniture manufacturing clusters (Binh Duong, Dong Nai, Binh Dinh, etc.)?", "why": "Where capacity sits", "preferred_sources": ["hawa.vn", "vietnamwood.vn"]},
+  {"id": "CAP-Q4", "question": "What share of Vietnam's furniture exports goes to the EU vs the US?", "why": "Experience serving EU buyers and exposure to US demand", "preferred_sources": ["customs.gov.vn", "trade.ec.europa.eu"]},
+  {"id": "CAP-Q5", "question": "How widespread are FSC / chain-of-custody certifications among Vietnamese furniture makers?", "why": "Compliance with EU buyer and EUDR requirements", "preferred_sources": ["fsc.org", "vietnamwood.vn"]}]},
+ {"section": "SUP", "questions": [
+  {"id": "SUP-Q1", "question": "What types of suppliers exist (large export OEMs, mid-size, small workshops) and their typical capabilities?", "why": "Match supplier tiers to a mid-cap buyer", "preferred_sources": ["vietnamwood.vn", "hawa.vn"]},
+  {"id": "SUP-Q2", "question": "What are typical minimum order quantities and production lead times for furniture made in Vietnam?", "why": "Operational feasibility of shifting 30% of volume", "preferred_sources": []},
+  {"id": "SUP-Q3", "question": "Where does Vietnam's furniture industry source its timber (domestic plantation vs imports) and how does it handle legality (VNTLAS, EU FLEGT VPA)?", "why": "EUDR / EUTR compliance risk", "preferred_sources": ["eur-lex.europa.eu", "forest-trends.org"]},
+  {"id": "SUP-Q4", "question": "How do foreign buyers find and audit furniture suppliers in Vietnam (trade fairs such as VIFA, HawaExpo; sourcing agents; audits)?", "why": "Sourcing setup options", "preferred_sources": ["hawa.vn"]}]},
+ {"section": "CMP", "questions": [
+  {"id": "CMP-Q1", "question": "Which large Vietnamese furniture exporters lead the industry and who do they supply?", "why": "Competition for supplier capacity", "preferred_sources": []},
+  {"id": "CMP-Q2", "question": "Which European / French furniture retailers or brands already source from Vietnam (e.g. IKEA, Maisons du Monde)?", "why": "Proof points and competition for capacity", "preferred_sources": []},
+  {"id": "CMP-Q3", "question": "How much Chinese FDI has moved into Vietnam's furniture and wood processing sector, and why?", "why": "Chinese players relocating, transshipment exposure", "preferred_sources": []}]},
+ {"section": "REG", "questions": [
+  {"id": "REG-Q1", "question": "Are there foreign ownership limits or conditions for manufacturing or trading furniture in Vietnam (Investment Law 2020, market access list)?", "why": "Feasibility of a sourcing office or own entity", "preferred_sources": ["vanban.chinhphu.vn", "thuvienphapluat.vn"]},
+  {"id": "REG-Q2", "question": "What licences are needed for a foreign company to set up a sourcing / trading entity or representative office (IRC, ERC, trading licence) and how long does it take?", "why": "Lightest entry mode for a buyer", "preferred_sources": ["vietnam-briefing.com", "moit.gov.vn"]},
+  {"id": "REG-Q3", "question": "What does the EU Deforestation Regulation (EUDR) require for wooden furniture imports and when does it apply?", "why": "Compliance cost for EU importer", "preferred_sources": ["eur-lex.europa.eu"]},
+  {"id": "REG-Q4", "question": "What are Vietnam's timber legality rules for exporters (Decree 102/2020 VNTLAS)?", "why": "Supplier compliance", "preferred_sources": ["vanban.chinhphu.vn"]}]},
+ {"section": "TAR", "questions": [
+  {"id": "TAR-Q1", "question": "What EU import duty applies to furniture of HS chapter 94 (9401, 9403) from Vietnam under the EVFTA, vs from China (MFN)?", "why": "Landed cost comparison", "preferred_sources": ["trade.ec.europa.eu", "eur-lex.europa.eu"]},
+  {"id": "TAR-Q2", "question": "What are the EVFTA rules of origin for furniture (chapter 94) and how is origin proven (REX statement on origin)?", "why": "Whether Chinese components disqualify preferences", "preferred_sources": ["trade.ec.europa.eu"]},
+  {"id": "TAR-Q3", "question": "Are there EU trade defence measures relevant to furniture or wood products from China or Vietnam (anti-dumping, anti-circumvention)?", "why": "Risk of duties on transshipped goods", "preferred_sources": ["trade.ec.europa.eu"]},
+  {"id": "TAR-Q4", "question": "What US tariffs and transshipment rules apply to Vietnamese furniture since 2025, and how do they affect Vietnamese suppliers?", "why": "US demand shifts affect capacity and prices", "preferred_sources": ["ustr.gov"]}]},
+ {"section": "CN1", "questions": [
+  {"id": "CN1-Q1", "question": "How dependent is Vietnam's furniture industry on inputs imported from China (hardware, fabrics, foam, panels, wood)?", "why": "Rules of origin and supply risk", "preferred_sources": []},
+  {"id": "CN1-Q2", "question": "How does furniture production cost and lead time in Vietnam compare with China?", "why": "Core of the China+1 economics", "preferred_sources": []},
+  {"id": "CN1-Q3", "question": "What share of world furniture exports do China and Vietnam each hold, and how has it changed?", "why": "Relative maturity", "preferred_sources": ["unctad.org", "intracen.org"]},
+  {"id": "CN1-Q4", "question": "Which companies have shifted furniture sourcing or production from China to Vietnam, and what did they report?", "why": "Precedents", "preferred_sources": []}]},
+ {"section": "ENT", "questions": [
+  {"id": "ENT-Q1", "question": "What are the options for a foreign buyer to source in Vietnam without an entity (sourcing agents, buying offices of third parties) and their typical fees?", "why": "Lightest mode", "preferred_sources": []},
+  {"id": "ENT-Q2", "question": "What can a representative office do in Vietnam (and not do), how is it licensed and how long does it take?", "why": "Quality control / supplier management presence", "preferred_sources": ["moit.gov.vn", "vietnam-briefing.com"]},
+  {"id": "ENT-Q3", "question": "What are the steps, timeline and capital considerations for a wholly foreign-owned trading or sourcing company in Vietnam?", "why": "Heavier option if volume grows", "preferred_sources": ["vietnam-briefing.com"]},
+  {"id": "ENT-Q4", "question": "What are typical setup routes for own manufacturing (lease factory in industrial park, JV, acquisition) and their timelines?", "why": "Heaviest options for completeness", "preferred_sources": []}]},
+ {"section": "OPX", "questions": [
+  {"id": "OPX-Q1", "question": "What are Vietnam's statutory regional minimum wages in 2025-2026?", "why": "Labour cost floor", "preferred_sources": ["vanban.chinhphu.vn", "thuvienphapluat.vn"]},
+  {"id": "OPX-Q2", "question": "What is the average monthly income of manufacturing workers in Vietnam?", "why": "Actual labour cost", "preferred_sources": ["gso.gov.vn"]},
+  {"id": "OPX-Q3", "question": "What are employer social insurance contribution rates in Vietnam?", "why": "Total labour cost", "preferred_sources": ["thuvienphapluat.vn"]},
+  {"id": "OPX-Q4", "question": "What are sea freight transit times and indicative container costs from Ho Chi Minh City / Hai Phong to Northern Europe vs from China?", "why": "Logistics cost and lead time", "preferred_sources": []}]},
+ {"section": "LOC", "questions": [
+  {"id": "LOC-Q1", "question": "Where are the furniture clusters (South: Binh Duong, Dong Nai, HCMC; Centre: Binh Dinh; North) and what distinguishes them?", "why": "Where to source", "preferred_sources": []},
+  {"id": "LOC-Q2", "question": "What are industrial land rents in the North vs South of Vietnam?", "why": "Cost of supplier / own facility", "preferred_sources": ["savills.com.vn", "cbre.vn"]},
+  {"id": "LOC-Q3", "question": "What are the main ports for furniture exports (Cai Mep-Thi Vai, Cat Lai, Hai Phong, Quy Nhon) and their capacity?", "why": "Logistics", "preferred_sources": []}]},
+ {"section": "RSK", "questions": [
+  {"id": "RSK-Q1", "question": "What labour and social compliance risks are reported in Vietnam's furniture and wood sector?", "why": "Brand / CSRD risk", "preferred_sources": ["ilo.org"]},
+  {"id": "RSK-Q2", "question": "What are the risks of illegal timber and origin fraud (transshipment of Chinese goods) in Vietnam's wood sector?", "why": "Customs and EUDR exposure", "preferred_sources": ["forest-trends.org"]},
+  {"id": "RSK-Q3", "question": "What macro and FX risks (VND depreciation, inflation) are reported by the IMF or World Bank?", "why": "Cost stability", "preferred_sources": ["imf.org", "worldbank.org"]},
+  {"id": "RSK-Q4", "question": "What climate and infrastructure risks (flooding, power shortages) affect manufacturing in Vietnam?", "why": "Continuity", "preferred_sources": ["worldbank.org"]}]}
+]}

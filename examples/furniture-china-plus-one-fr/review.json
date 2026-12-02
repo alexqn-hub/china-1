@@ -1,0 +1,192 @@
+{
+  "reviewer": "claude-code-subagent",
+  "summary": "The brief is well traced: every number maps to a fact, and the conditional GO matches decision.json (score 3.25, the same three drivers). The figures I could check online (TAR-02, TAR-15, REG-10, RSK-01, ENT-26) match their sources. The main fixes are: one wrong US tariff figure; a misstated EUDR date for small operators; a transit-time comparison that is not like-for-like but is used in the executive summary and the cost driver; and a 0% EU duty claim drawn from a single 2010 tariff line. The brief also does not tell the client that EUDR applies to them as a large operator from 30 December 2026, whatever the origin, which is four weeks from now.",
+  "issues": [
+    {
+      "severity": "error",
+      "location": "section 6, row 'États-Unis'",
+      "issue": "The row says Section 232 duties on upholstered furniture and kitchen cabinets go up to 30% on 1 January 2027. The cited fact says upholstered furniture goes to 30%, but kitchen cabinets and vanities go to 50%. It also exempts countries that have a US agreement.",
+      "fact_ids": [
+        "TAR-18"
+      ],
+      "suggestion": "Write: '25 % aujourd'hui ; au 1er janvier 2027, 30 % sur les meubles rembourrés et 50 % sur les cuisines et meubles de salle de bains (sauf pays ayant un accord avec les États-Unis)'.",
+      "resolved": true
+    },
+    {
+      "severity": "error",
+      "location": "section 5, EUDR bullet",
+      "issue": "The draft says EUDR applies to micro and small enterprises from 30 June 2027. I checked the Access2Markets page cited for REG-10. It says micro and small enterprises handling products already covered by the EU Timber Regulation annex, which includes wooden furniture, must also comply from 30 December 2026. The 30 June 2027 date covers only natural persons and micro-enterprises for the other EUDR products.",
+      "fact_ids": [
+        "REG-10"
+      ],
+      "suggestion": "Write: 'à partir du 30 décembre 2026 pour les grands et moyens opérateurs, et aussi pour les petits opérateurs sur les produits déjà couverts par le RBUE, dont les meubles en bois' (indicative, Regulation (EU) 2023/1115 as amended by 2025/2650).",
+      "resolved": true
+    },
+    {
+      "severity": "error",
+      "location": "section 1 (cost bullet), section 9 (lead sentence and transit row), decision cost_advantage / infrastructure_logistics",
+      "issue": "The claim that transit is longer than from Shanghai compares two different things. The HCMC figure (40-60 days) is a forwarder's range for the whole route, including stopovers and transhipment. The Shanghai figure (27-35 days) is a sailing time by Suez or by the Cape, taken from a low-confidence blog. Ho Chi Minh City is geographically closer to Rotterdam than Shanghai, so the gap is not established. The section 9 lead sentence ('la logistique vers l'Europe n'est pas plus avantageuse que depuis la Chine') goes further than the facts allow. The draft itself says the freight-rate data are not comparable.",
+      "fact_ids": [
+        "OPX-12",
+        "OPX-15",
+        "OPX-16",
+        "OPX-17",
+        "OPX-19"
+      ],
+      "suggestion": "Reword to: 'transit à confirmer sur une base comparable (même transitaire, même routage, porte-à-porte) ; les sources trouvées ne permettent pas de conclure'. Keep the action item to get forwarder quotes for both lanes. Remove the transit point from the executive summary or present it as unproven.",
+      "resolved": true
+    },
+    {
+      "severity": "warning",
+      "location": "section 1 (cost bullet) and section 6 first row",
+      "issue": "The draft concludes 'pas de gain douanier sur les meubles en bois, déjà à 0 %' from one tariff line (CN 9403 60 10, dining and living-room furniture) in a 2010 version of the Combined Nomenclature, a low-confidence fact. The client's range probably also includes seats and sofas (9401), mattresses and cushions (9404), lighting (9405) and metal or plastic furniture. Some of these lines may carry non-zero MFN duties, and in that case the EVFTA would give a real advantage over China. The 0% claim may be right for the core wooden lines, but it cannot be extended to the whole range.",
+      "fact_ids": [
+        "TAR-01"
+      ],
+      "suggestion": "Limit the claim to 'meubles en bois de salle à manger et de séjour (9403 60 10), selon une nomenclature ancienne'. Add a table of the client's main CN codes, with the MFN rate (China) against the EVFTA rate (Vietnam), to be filled from TARIC/Access2Markets.",
+      "resolved": true
+    },
+    {
+      "severity": "warning",
+      "location": "section 1 and section 5",
+      "issue": "This is the most time-critical point for the client, and the executive summary leaves it out. With about EUR 200M revenue, the company is a large operator. From 30 December 2026 (four weeks after the brief's date) it must file due-diligence statements with plot geolocation for wooden furniture it places on the EU market, whatever the origin, including its current Chinese sourcing. The dealbreaker condition in decision.json (an EUDR process in place before orders after 30 December 2026) is not listed among the conditions in section 1. Section 5 also presents EUDR as a constraint of the Vietnam move, when it applies just as much to China.",
+      "fact_ids": [
+        "REG-10",
+        "REG-11",
+        "REG-13",
+        "REG-14",
+        "REG-16"
+      ],
+      "suggestion": "Add a fourth bullet to the executive summary: 'EUDR : obligations applicables à l'entreprise dès le 30 décembre 2026, quelle que soit l'origine ; exiger les données de géolocalisation des fournisseurs vietnamiens dès la présélection'. State that EUDR does not distinguish Vietnam from China, since both are low risk only if confirmed. Check the China risk classification.",
+      "resolved": true
+    },
+    {
+      "severity": "warning",
+      "location": "section 5, EUDR scope (HS codes)",
+      "issue": "The list of covered codes (9403 30/40/50/60/91) comes from a low-confidence copy of the annex. It leaves out wooden seats: Annex I of Regulation 2023/1115 also lists seats of wood under ex 9401. This matters for a furniture company that sells sofas and chairs with wooden frames. I could not check this because EUR-Lex returned an empty page.",
+      "fact_ids": [
+        "REG-12"
+      ],
+      "suggestion": "Check Annex I on EUR-Lex (Regulation (EU) 2023/1115 as amended) and add ex 9401 (wooden seats) if confirmed. Name the legal text in the sentence.",
+      "resolved": true
+    },
+    {
+      "severity": "warning",
+      "location": "section 1 and section 2 (ranking)",
+      "issue": "The executive summary calls Vietnam the world's second-largest furniture exporter without caveat. Section 2 reports that Statista ranks Germany second, and the CSIL source (CN1-11) is undated. The contradiction is visible in section 2 but smoothed over in the headline.",
+      "fact_ids": [
+        "CAP-06",
+        "CN1-11",
+        "CN1-10"
+      ],
+      "suggestion": "In the executive summary, write 'parmi les tout premiers exportateurs mondiais (2e selon le CSIL)', or drop the ranking and keep the USD 11.7bn figure.",
+      "resolved": true
+    },
+    {
+      "severity": "warning",
+      "location": "section 3, BSCI bullet",
+      "issue": "'Les exportateurs vers l'UE doivent aussi satisfaire au référentiel social BSCI' presents BSCI as an obligation. BSCI (amfori) is a voluntary audit standard that buyers impose, not an EU legal requirement. The source is a ministry article that gives no legal basis.",
+      "fact_ids": [
+        "SUP-27"
+      ],
+      "suggestion": "Write: 'les acheteurs européens exigent souvent un audit social (BSCI/amfori ou équivalent)'.",
+      "resolved": true
+    },
+    {
+      "severity": "warning",
+      "location": "section 5, market access bullet",
+      "issue": "The negative list (84 lines: 25 closed, 59 conditional) comes from Decree 31/2021 under the 2020 Investment Law. The draft states it in the present tense, but the same section says Law 143/2025 replaced that law on 1 March 2026. The list and its implementing decree may have changed.",
+      "fact_ids": [
+        "REG-01",
+        "REG-02",
+        "REG-04",
+        "REG-05"
+      ],
+      "suggestion": "Write: 'sous l'ancien cadre (décret 31/2021), 84 activités... ; liste applicable sous la loi 143/2025 à confirmer'. Keep the 'indicatif, à valider par un avocat' caveat.",
+      "resolved": true
+    },
+    {
+      "severity": "warning",
+      "location": "section 11, first row ('image et CSRD')",
+      "issue": "No fact supports the CSRD reference, and it may not apply: the 2025-2026 Omnibus changes narrowed the CSRD scope, and a EUR 200M mid-cap may now be outside it. More relevant for supply-chain labour risk are the EU Forced Labour Regulation (2024/3015) and buyer due-diligence obligations. Neither is covered by a fact.",
+      "fact_ids": [
+        "RSK-01",
+        "RSK-03"
+      ],
+      "suggestion": "Replace 'CSRD' with 'image et exigences des clients/distributeurs', or add a sourced line on the EU forced-labour regulation marked 'à valider'.",
+      "resolved": true
+    },
+    {
+      "severity": "warning",
+      "location": "overall / section 1",
+      "issue": "Usefulness: the client's question is mainly about cost and resilience, and the brief never states why the move would pay off. On the EU side it finds no tariff gain, no comparable lead-time or unit-cost data, and no EU trade-defence duties on Chinese finished furniture, as opposed to components. It also does not size the 30% move: the purchase value involved, the number of SKUs and containers per year, or the MOQ fit with the anecdotal 20 pieces to one container per model. As a result, the conditional GO reads as stronger than the evidence.",
+      "fact_ids": [
+        "CN1-07",
+        "CN1-08",
+        "SUP-08",
+        "SUP-10",
+        "SUP-14"
+      ],
+      "suggestion": "Add a short 'logique économique' paragraph to section 1: the case rests on diversification and risk, not on duties. Frame the GO as a pilot (e.g. 5-10% of volume across 10-20 SKUs) with a stop/go gate on landed cost after supplier quotes, then scale up to 30%.",
+      "resolved": false
+    },
+    {
+      "severity": "info",
+      "location": "section 1, input bullet; section 7",
+      "issue": "'La Chine fournit 39 % des importations de bois du secteur' is in fact China's share of Vietnam's total imports of wood and wood products, by value, in 2024. It does not measure China's share of furniture inputs, and no data on hardware, foam or fabric were found (gaps.json CN1-Q1). Section 7 correctly surfaces the contradiction with the 70-80% imported raw materials figure.",
+      "fact_ids": [
+        "CN1-02",
+        "CN1-06",
+        "SUP-17"
+      ],
+      "suggestion": "Write '39 % des importations de bois et produits du bois du Viêt Nam (en valeur, 2024)' and add that the share of Chinese components (hardware, foam, fabric) is not documented.",
+      "resolved": true
+    },
+    {
+      "severity": "info",
+      "location": "section 6, 'Produits du bois' and 'Défense commerciale' rows",
+      "issue": "Several dates and statuses need updating. The five-year phase-out on plywood and particle board ended in 2025, so these duties are now 0%; the draft should say so. TAR-05 ('6 % à 0 %', low confidence) adds nothing useful and may confuse. The DG Trade page for TAR-15 (checked) says the decor-paper duties 'are being imposed' in August 2025, which suggests they were provisional; the definitive status is not confirmed.",
+      "fact_ids": [
+        "TAR-04",
+        "TAR-05",
+        "TAR-15"
+      ],
+      "suggestion": "Write 'à 0 % depuis 2025' and drop TAR-05. Mark the decor-paper duties as 'provisoires en août 2025, statut définitif à confirmer'.",
+      "resolved": false
+    },
+    {
+      "severity": "info",
+      "location": "section 10, table",
+      "issue": "The 1,215 Binh Duong enterprises figure dates from 2022 but appears undated. No fact supports 'Binh Dinh, auj. Gia Lai', although the 2025 merger is real. The Typhoon Yagi damage (section 11) hit the North, while the furniture clusters recommended in the brief are in the South and Centre.",
+      "fact_ids": [
+        "LOC-08",
+        "LOC-12",
+        "RSK-16"
+      ],
+      "suggestion": "Add '(2022)' to the figure and cite a source for the province merger. In section 11, note that Yagi exposure mainly concerns northern suppliers.",
+      "resolved": true
+    },
+    {
+      "severity": "info",
+      "location": "source verification",
+      "issue": "Sources I checked and confirmed on the page: TAR-02 (84% duty-free since 1 August 2020, Access2Markets); TAR-15 (26.4-26.9% on Chinese decor paper, DG Trade, 6 August 2025); REG-10 (30 December 2026, Access2Markets, which also showed the small-operator error above); RSK-01 (57%, ILO); ENT-26 (12-18 and 6-9 months, Vietnam Briefing). Pages I could not fetch: IMF RSK-12 (HTTP 403); UNCTAD REG-02 (proxy error); EUR-Lex REG-12/TAR-12 (empty page). These sources are outside the allowed domains, so I did not open them: CAP-06 (furniture exports USD 11.7bn), CN1-02 (39% China share, Forest Trends), OPX-12 and OPX-16 (transit), TAR-01 (legislation.gov.uk), TAR-18 and TAR-27. Most decision-critical figures (CAP-06, CN1-02, TAR-01, the transit times) therefore remain unverified against their source pages.",
+      "fact_ids": [
+        "TAR-02",
+        "TAR-15",
+        "REG-10",
+        "RSK-01",
+        "ENT-26",
+        "RSK-12",
+        "REG-02",
+        "REG-12",
+        "CAP-06",
+        "CN1-02",
+        "OPX-12",
+        "OPX-16",
+        "TAR-01"
+      ],
+      "suggestion": "Before delivery, get at least TAR-01 (current TARIC rates) and CAP-06 (customs data for furniture exports, HS 9401/9403) from primary sources.",
+      "resolved": false
+    }
+  ]
+}

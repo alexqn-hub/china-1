@@ -1,0 +1,71 @@
+[
+  {
+    "metric": "fdi_share_wood_exports",
+    "period": "2024",
+    "kind": "unit_mismatch",
+    "fact_ids": [
+      "CAP-07",
+      "CMP-15"
+    ],
+    "values": [
+      "48.3 % of export value",
+      "48.3 % of wood export value"
+    ]
+  },
+  {
+    "metric": "fsc_coc_certificate_holders",
+    "period": "unknown",
+    "kind": "value_divergence",
+    "spread": 0.603,
+    "fact_ids": [
+      "CAP-19",
+      "CAP-20"
+    ],
+    "values": [
+      "1844 companies (Ministry of Agriculture and Environment)",
+      "732 companies (VietnamPlus (VNA))"
+    ]
+  },
+  {
+    "metric": "sourcing_agent_commission_low",
+    "period": "2025",
+    "kind": "value_divergence",
+    "spread": 0.4,
+    "fact_ids": [
+      "ENT-01",
+      "ENT-02"
+    ],
+    "values": [
+      "3 % of order value (low end of 3-10% range) (Cosmo Sourcing)",
+      "5 % of order value (low end of 5-15% range) (Ship4wd)"
+    ]
+  },
+  {
+    "metric": "wood_processing_enterprises_count",
+    "period": "",
+    "kind": "value_divergence",
+    "spread": 0.167,
+    "fact_ids": [
+      "SUP-04",
+      "SUP-05"
+    ],
+    "values": [
+      "6000 enterprises (over) (ITTO / VIFOREST)",
+      "5000 enterprises (over) (Nhan Dan)"
+    ]
+  },
+  {
+    "metric": "fsc_certified_forest_area",
+    "period": "",
+    "kind": "value_divergence",
+    "spread": 0.355,
+    "fact_ids": [
+      "SUP-25",
+      "SUP-26"
+    ],
+    "values": [
+      "310000 ha (Forest Trends (repost of Nong Nghiep Vietnam))",
+      "200000 ha (more than) (Global Sources)"
+    ]
+  }
+]

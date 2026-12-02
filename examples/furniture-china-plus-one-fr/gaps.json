@@ -1,0 +1,247 @@
+[
+  {
+    "question_id": "CAP-Q2",
+    "searched": [
+      "Vietnam wood processing enterprises number FDI share exports 2025 Viforest",
+      "Forest Trends Viforest report 2025 wood exports FDI enterprises share EU market value"
+    ],
+    "note": "No GSO/NSO enterprise census count for furniture manufacturing (VSIC 31) found; FDI share of export value only found for 2024, not 2025.",
+    "section": "CAP",
+    "question": "How many furniture / wood processing enterprises operate in Vietnam, and what share is FDI-owned?"
+  },
+  {
+    "question_id": "CAP-Q4",
+    "searched": [
+      "Vietnam wood exports to EU 2025 value share percent United States 2025",
+      "xuất khẩu gỗ sang EU năm 2025 triệu USD thị phần",
+      "chinhphu.vn xuất khẩu gỗ sang EU \"4,8\" \"5,2%\" tổng kim ngạch"
+    ],
+    "note": "No precise 2025 customs value for wood exports to the EU found; only a 4.8-5.2% share range (secondary reprint) and Eurostat wooden-furniture import data for Jan-Aug 2025.",
+    "section": "CAP",
+    "question": "What share of Vietnam's furniture exports goes to the EU vs the US?"
+  },
+  {
+    "question_id": "CAP-Q5",
+    "searched": [
+      "Vietnam FSC certified companies chain of custody number certificates wood furniture",
+      "Việt Nam số chứng chỉ FSC CoC doanh nghiệp chế biến gỗ 2025",
+      "\"1844 công ty có chứng chỉ FSC CoC\""
+    ],
+    "note": "No dated, official 2025 count of FSC CoC holders among furniture makers; the FSC public database must be queried directly. Share of furniture exporters certified not found.",
+    "section": "CAP",
+    "question": "How widespread are FSC / chain-of-custody certifications among Vietnamese furniture makers?"
+  },
+  {
+    "question_id": "CMP-Q1",
+    "searched": [
+      "largest Vietnam furniture exporters Hoa Phat? AA Corporation Truong Thanh Phu Tai Savimex customers IKEA",
+      "top furniture exporting companies Vietnam 2024 revenue Kaiser Phu Tai Savimex Hoang Anh Gia Lai largest exporters ranking",
+      "doanh nghiệp xuất khẩu đồ gỗ lớn nhất Việt Nam doanh thu tỷ USD Kaiser Scansia Pacific Phú Tài Minh Phát"
+    ],
+    "note": "No authoritative ranking or market shares of the largest Vietnamese furniture exporters (customs or VIFOREST) found; only sourcing-agent blogs listing names (Truong Thanh, Savimex, AA Corporation, Kaiser) without verifiable figures. One trade-data site attributes the national total to Kaiser, an evident error.",
+    "section": "CMP",
+    "question": "Which large Vietnamese furniture exporters lead the industry and who do they supply?"
+  },
+  {
+    "question_id": "CMP-Q2",
+    "searched": [
+      "IKEA suppliers Vietnam furniture sourcing share",
+      "Maisons du Monde sourcing Vietnam furniture suppliers share purchases Asia",
+      "IKEA Vietnam suppliers number purchases value wood products VCCI"
+    ],
+    "note": "No figures found for other French/EU retailers (Conforama, But, Lidl/Aldi home, JYSK, XXXLutz) sourcing from Vietnam, nor IKEA's purchase value or supplier count in Vietnam; recent Maisons du Monde share (2022-2025) not found.",
+    "section": "CMP",
+    "question": "Which European / French furniture retailers or brands already source from Vietnam (e.g. IKEA, Maisons du Monde)?"
+  },
+  {
+    "question_id": "CN1-Q1",
+    "searched": [
+      "Vietnam furniture industry imported materials from China dependence hardware fabric foam",
+      "nhập khẩu nguyên liệu gỗ đồ gỗ từ Trung Quốc phụ kiện ngũ kim tỷ lệ ngành nội thất",
+      "HAWA \"bản lề, tay nắm\" nhập khẩu phụ kiện doanh nghiệp gỗ không có nhà cung ứng trong nước"
+    ],
+    "note": "No source gives China's share of Vietnamese furniture inputs by category (hardware, fabric, foam, panels). Only aggregate wood and wood-product imports from China were found. A HAWA statement that firms import most accessories (paint, glue, hinges, handles) for lack of domestic suppliers appeared in a search summary but its page could not be identified, so it is not recorded.",
+    "section": "CN1",
+    "question": "How dependent is Vietnam's furniture industry on inputs imported from China (hardware, fabrics, foam, panels, wood)?"
+  },
+  {
+    "question_id": "CN1-Q2",
+    "searched": [
+      "furniture lead time Vietnam vs China weeks production cost comparison sourcing",
+      "Vietnam furniture factory labor cost lower than China but productivity lower raw materials imported lead time longer",
+      "JETRO survey 2024 manufacturing worker monthly base salary Vietnam China comparison"
+    ],
+    "note": "No authoritative lead-time comparison found, only vendor blogs with unlabeled or category-specific figures. No furniture-specific unit cost comparison. JETRO manufacturing wage data exist (2024 Asia & Oceania survey) but the figures could not be read because jetro.go.jp could not be fetched.",
+    "section": "CN1",
+    "question": "How does furniture production cost and lead time in Vietnam compare with China?"
+  },
+  {
+    "question_id": "CN1-Q3",
+    "searched": [
+      "Vietnam China share of world furniture exports 2024",
+      "CSIL world furniture exports China share Vietnam second largest exporter"
+    ],
+    "note": "No percentage share of world furniture exports for China and Vietnam (ITC Trade Map / UN Comtrade / CSIL figures paywalled or not reachable). Only absolute values, rankings and US import shares recorded.",
+    "section": "CN1",
+    "question": "What share of world furniture exports do China and Vietnam each hold, and how has it changed?"
+  },
+  {
+    "question_id": "CN1-Q4",
+    "searched": [
+      "IKEA Vietnam suppliers sourcing increase furniture production Vietnam China",
+      "Hooker Furnishings 10-K Vietnam China percentage of imports sourcing shift"
+    ],
+    "note": "No European (French/EU) furniture company found with a documented China-to-Vietnam shift; examples are US-market or Chinese firms, mostly tariff-driven. IKEA's China vs Vietnam sourcing split not published.",
+    "section": "CN1",
+    "question": "Which companies have shifted furniture sourcing or production from China to Vietnam, and what did they report?"
+  },
+  {
+    "question_id": "ENT-Q1",
+    "searched": [
+      "sourcing agent Vietnam furniture commission fee percentage of order value buyers"
+    ],
+    "note": "No furniture-specific fee benchmark and nothing on fees of third-party buying offices (e.g. large buying houses) or independent QC/inspection firms; only vendor blogs for general sourcing-agent commissions.",
+    "section": "ENT",
+    "question": "What are the options for a foreign buyer to source in Vietnam without an entity (sourcing agents, buying offices of third parties) and their typical fees?"
+  },
+  {
+    "question_id": "ENT-Q2",
+    "searched": [
+      "Decree 07/2016 representative office conditions foreign trader operated at least 01 year since registration"
+    ],
+    "note": "One-year minimum operating history of the parent for an RO licence (Art. 7 Decree 07/2016) reported in summaries but no verbatim quote captured; licensing authority (provincial Department of Industry and Trade) not quoted.",
+    "section": "ENT",
+    "question": "What can a representative office do in Vietnam (and not do), how is it licensed and how long does it take?"
+  },
+  {
+    "question_id": "ENT-Q4",
+    "searched": [
+      "Vietnam ready-built factory lease industrial park furniture manufacturer foreign investor setup timeline months",
+      "Vietnam joint venture vs acquisition foreign investor manufacturing timeline months due diligence furniture company M&A"
+    ],
+    "note": "No furniture-specific data on JV/acquisition activity or whether wood processing carries sector-specific conditions (e.g. timber legality/forestry rules) for foreign investors; rent levels belong to another section.",
+    "section": "ENT",
+    "question": "What are typical setup routes for own manufacturing (lease factory in industrial park, JV, acquisition) and their timelines?"
+  },
+  {
+    "question_id": "OPX-Q2",
+    "searched": [
+      "Vietnam average monthly income workers manufacturing 2025 NSO million VND",
+      "thu nhập bình quân lao động công nghiệp chế biến chế tạo quý III 2026 triệu đồng Cục Thống kê",
+      "Vietnam Q3 2026 average monthly income workers 9.2 million VND statistics office manufacturing"
+    ],
+    "note": "No 2026 manufacturing-only income figure in VND found; only Q1 2025 manufacturing (USD) and 2026 all-sector / industry-construction figures. NSO Q3 2026 press release PDF exists but could not be fetched.",
+    "section": "OPX",
+    "question": "What is the average monthly income of manufacturing workers in Vietnam?"
+  },
+  {
+    "question_id": "OPX-Q4",
+    "searched": [
+      "Vietnam to North Europe container freight rate 2026 40ft Ho Chi Minh Hai Phong USD",
+      "Hai Phong to Rotterdam container transit time days direct service"
+    ],
+    "note": "No current (Nov 2026) Vietnam-origin 40ft spot rate to North Europe and no carrier schedule for Hai Phong found; only mid-2026 HCMC rate and aggregator transit ranges.",
+    "section": "OPX",
+    "question": "What are sea freight transit times and indicative container costs from Ho Chi Minh City / Hai Phong to Northern Europe vs from China?"
+  },
+  {
+    "question_id": "REG-Q1",
+    "searched": [
+      "Vietnam Investment Law 2020 market access list foreign investors manufacturing furniture no restriction Decree 31/2021",
+      "Vietnam 100% foreign-owned furniture manufacturing allowed wood processing FDI enterprises share"
+    ],
+    "note": "No legal text confirming furniture manufacturing is absent from the restricted/conditional lists; only a consultancy claim of 100% ownership. Whether the LOI 2025 implementing decree changed the list was not checked. Distribution/trading licence conditions (Decree 09/2018) not sourced.",
+    "section": "REG",
+    "question": "Are there foreign ownership limits or conditions for manufacturing or trading furniture in Vietnam (Investment Law 2020, market access list)?"
+  },
+  {
+    "question_id": "REG-Q2",
+    "searched": [
+      "Vietnam foreign investor set up trading company IRC ERC business licence timeline vietnam-briefing"
+    ],
+    "note": "Trading licence (business licence for goods trading) processing time not found; post-LOI 2025 IRC timelines not found from an official source.",
+    "section": "REG",
+    "question": "What licences are needed for a foreign company to set up a sourcing / trading entity or representative office (IRC, ERC, trading licence) and how long does it take?"
+  },
+  {
+    "question_id": "REG-Q4",
+    "searched": [
+      "Decree 120/2024 VNTLAS exporter timber dossier self-verification Group I Group II enterprise classification export"
+    ],
+    "note": "Detailed exporter classification criteria (Category I / II) and self-verification rules under Decree 120/2024 not found in verifiable form.",
+    "section": "REG",
+    "question": "What are Vietnam's timber legality rules for exporters (Decree 102/2020 VNTLAS)?"
+  },
+  {
+    "question_id": "SUP-Q1",
+    "searched": [
+      "Vietnam furniture exporters large companies Hoa Phat Savimex AA Corporation scale workers small household wood craft villages",
+      "doanh nghiệp chế biến gỗ Việt Nam số lượng quy mô nhỏ và vừa hộ gia đình làng nghề 2024 Forest Trends"
+    ],
+    "note": "No official (NSO) breakdown of wood/furniture enterprises by size or household/craft-village count with verbatim quotes; secondary sources mention 300+ wood craft villages mainly serving the domestic market, but no exact quote captured.",
+    "section": "SUP",
+    "question": "What types of suppliers exist (large export OEMs, mid-size, small workshops) and their typical capabilities?"
+  },
+  {
+    "question_id": "SUP-Q2",
+    "searched": [
+      "Vietnam furniture manufacturer minimum order quantity lead time days container",
+      "Vietnam furniture lead time compared China longer production capacity small factories mid-size OEM"
+    ],
+    "note": "No authoritative industry benchmark for MOQs or lead times; only sourcing-agent blogs and single-supplier listings found.",
+    "section": "SUP",
+    "question": "What are typical minimum order quantities and production lead times for furniture made in Vietnam?"
+  },
+  {
+    "question_id": "SUP-Q3",
+    "searched": [
+      "Vietnam timber imports 2024 sources VNTLAS FLEGT licence EU VPA status",
+      "Vietnam wood industry raw material imported wood share plantation acacia domestic supply 2024 million m3",
+      "Vietnam FLEGT licence start date 2025 2026 VPA Joint Implementation Committee Vietnam EU timber"
+    ],
+    "note": "No consistent 2024 timber import volume by origin (sources conflict: 1.83 vs 5-6 million m3 roundwood, unclear attribution) and no source confirming a FLEGT licensing start date as of 2025-2026.",
+    "section": "SUP",
+    "question": "Where does Vietnam's furniture industry source its timber (domestic plantation vs imports) and how does it handle legality (VNTLAS, EU FLEGT VPA)?"
+  },
+  {
+    "question_id": "SUP-Q4",
+    "searched": [
+      "HawaExpo 2025 exhibitors buyers Hawa DDS EUDR traceability software",
+      "Vietnam furniture sourcing third-party inspection factory audit buyers sourcing office IKEA suppliers Vietnam",
+      "Vietnam furniture factories BSCI social audit FSC certified number of enterprises EUDR readiness"
+    ],
+    "note": "No count of BSCI/amfori-audited furniture factories and no verified HawaExpo 2025 buyer figures; IKEA or other EU buyers' Vietnam sourcing-office setups not found.",
+    "section": "SUP",
+    "question": "How do foreign buyers find and audit furniture suppliers in Vietnam (trade fairs such as VIFA, HawaExpo; sourcing agents; audits)?"
+  },
+  {
+    "question_id": "TAR-Q1",
+    "searched": [
+      "Access2Markets EU import duty 9403 furniture Vietnam EVFTA 0% MFN",
+      "EU common customs tariff 9403 wooden furniture duty ...",
+      "Vietnam import tariff EU furniture EVFTA elimination schedule wooden furniture 25% base rate"
+    ],
+    "note": "Current line-level EU MFN and EVFTA preferential rates for 9401/9403 (and Vietnam's rates on EU furniture) not confirmed: Access2Markets/TARIC and EUR-Lex unreachable from this environment.",
+    "section": "TAR",
+    "question": "What EU import duty applies to furniture of HS chapter 94 (9401, 9403) from Vietnam under the EVFTA, vs from China (MFN)?"
+  },
+  {
+    "question_id": "TAR-Q2",
+    "searched": [
+      "EVFTA product specific rules of origin chapter 94 furniture change of tariff heading Protocol 1",
+      "EVFTA rules of origin furniture 9403 70% non-originating materials ex-works price"
+    ],
+    "note": "Chapter 94 product-specific rule in Annex II to Protocol 1 (e.g. MaxNOM %) not found in readable form; also unclear whether Vietnamese exporters have moved to REX.",
+    "section": "TAR",
+    "question": "What are the EVFTA rules of origin for furniture (chapter 94) and how is origin proven (REX statement on origin)?"
+  },
+  {
+    "question_id": "TAR-Q3",
+    "searched": [
+      "EU anti-dumping investigation furniture China 2025 2026 upholstered seating hardwood plywood"
+    ],
+    "note": "No EU anti-dumping measure on finished furniture from China or on any wood product from Vietnam found.",
+    "section": "TAR",
+    "question": "Are there EU trade defence measures relevant to furniture or wood products from China or Vietnam (anti-dumping, anti-circumvention)?"
+  }
+]

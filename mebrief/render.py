@@ -166,6 +166,17 @@ a{color:#0b5f73}
 """
 
 
+def _separate_lists(text: str) -> str:
+    """Python-Markdown needs a blank line between a paragraph and a list."""
+    out = []
+    for line in text.splitlines():
+        prev = out[-1] if out else ""
+        if re.match(r"\s*([-*]|\d+\.)\s", line) and prev.strip() and not re.match(r"\s*([-*]|\d+\.)\s", prev):
+            out.append("")
+        out.append(line)
+    return "\n".join(out)
+
+
 def build_html(markdown_text: str, facts: list[dict], title: str, label: str) -> str:
     conf = {f["id"]: f["confidence"] for f in facts}
 
@@ -175,7 +186,7 @@ def build_html(markdown_text: str, facts: list[dict], title: str, label: str) ->
         note = f" <em>{html.escape(m.group(2))}</em>" if m.group(2) else ""
         return f'<sup class="cite">{links}{note}</sup>'
 
-    body = md_lib.markdown(markdown_text, extensions=["tables", "sane_lists"])
+    body = md_lib.markdown(_separate_lists(markdown_text), extensions=["tables", "sane_lists"])
     body = CITATION.sub(cite, body)
     cls = "COND" if "CONDITIONS" in label else label
     body = body.replace(f"<strong>{label}</strong>", f'<span class="badge b-{cls}">{label}</span>')

@@ -1,0 +1,2 @@
+run_id,sector,country,intent,lang,engine,started_at,finished_at,duration_min,cost_eur,searches,facts,facts_cited,sources_cited,sources_total,share_high_cited,share_high_all,share_authoritative_sources,share_quotes_verified,gaps,contradictions,check_warnings,review_issues_open,recommendation,weighted_score
+20261202-0832-furniture-produce,furniture,vietnam,PRODUCE,fr,claude-code,2026-12-02T08:32:10+00:00,2026-12-02T08:45:32+00:00,13.4,,130,236,149,124,189,0.034,0.025,0.201,0.089,24,5,0,3,GO UNDER CONDITIONS,3.25

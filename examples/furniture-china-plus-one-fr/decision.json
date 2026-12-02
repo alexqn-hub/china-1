@@ -1,0 +1,212 @@
+{
+  "valid": true,
+  "recommendation": "GO UNDER CONDITIONS",
+  "rule": "weighted score 3.25 >= 2.75",
+  "weighted_score": 3.25,
+  "coverage": 1.0,
+  "drivers": [
+    {
+      "id": "cost_advantage",
+      "name": "Landed cost advantage vs current sourcing",
+      "score": 3,
+      "condition": "A landed-cost comparison on the top SKUs, using real supplier quotes (ex-works, freight, duties, quality costs), shows a saving that covers the extra lead time and switching costs.",
+      "fact_ids": [
+        "CN1-07",
+        "CN1-08",
+        "TAR-01",
+        "OPX-01",
+        "OPX-06",
+        "OPX-12",
+        "OPX-16",
+        "OPX-17",
+        "OPX-19"
+      ]
+    },
+    {
+      "id": "trade_access",
+      "name": "Trade access to target markets",
+      "score": 3,
+      "condition": "Duties and EVFTA origin rules are confirmed line by line (Access2Markets, customs broker) for the products to be moved, including upholstered and metal-frame items.",
+      "fact_ids": [
+        "TAR-02",
+        "TAR-05",
+        "TAR-01",
+        "TAR-27",
+        "TAR-26"
+      ]
+    },
+    {
+      "id": "input_dependency",
+      "name": "Independence from Chinese inputs",
+      "score": 3,
+      "condition": "Bills of materials of the products to move are checked with suppliers for Chinese panels, hardware and textiles, and their effect on origin and EU trade-defence duties.",
+      "fact_ids": [
+        "SUP-17",
+        "SUP-15",
+        "CN1-02",
+        "CN1-05",
+        "CN1-06",
+        "TAR-12",
+        "TAR-15"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "cost_advantage",
+      "name": "Landed cost advantage vs current sourcing",
+      "weight": 0.2,
+      "dealbreaker": false,
+      "score": 3,
+      "rationale": "Labour is cheaper than in China but the only sources are weak (20-40% cheaper, low confidence) and productivity is low (rank 136/185). Wooden furniture already enters the EU duty-free from any origin (MFN 0% on CN 9403 60 10, old source), so the EVFTA brings no duty gain on the main lines. Freight and transit evidence is not comparable (forwarder door-to-port ranges of 40-60 days from Ho Chi Minh City vs a 27-35 day sailing time from Shanghai from a weak source; freight rates from different dates), so no logistics advantage can be shown. Minimum wages rose in 2026. Net landed-cost advantage is unproven.",
+      "fact_ids": [
+        "CN1-07",
+        "CN1-08",
+        "TAR-01",
+        "OPX-01",
+        "OPX-06",
+        "OPX-12",
+        "OPX-16",
+        "OPX-17",
+        "OPX-19"
+      ],
+      "condition": "A landed-cost comparison on the top SKUs, using real supplier quotes (ex-works, freight, duties, quality costs), shows a saving that covers the extra lead time and switching costs."
+    },
+    {
+      "id": "supplier_ecosystem",
+      "name": "Supplier ecosystem and capacity",
+      "weight": 0.2,
+      "dealbreaker": true,
+      "score": 4,
+      "rationale": "Vietnam is the world's second furniture exporter (USD 11.7bn of furniture in 2025), with over 4,200 direct wood exporters, about half of export value from FDI firms, deep clusters around Ho Chi Minh City / Binh Duong / Dong Nai and Binh Dinh, 1,730-1,844 FSC chain-of-custody holders and large sourcing fairs (VIFA 650+ exhibitors). Capacity is strongly oriented to the US (about 55% of wood exports), and the EU is a small outlet (about 5%), so EU-specific compliance experience varies by supplier.",
+      "fact_ids": [
+        "CAP-06",
+        "CN1-11",
+        "CAP-08",
+        "CAP-07",
+        "LOC-11",
+        "LOC-12",
+        "SUP-24",
+        "CAP-19",
+        "SUP-28",
+        "CAP-16",
+        "CAP-17"
+      ],
+      "condition": "A shortlist of suppliers with EU buyers, FSC chain of custody and BSCI audits is validated through factory audits before volume is committed."
+    },
+    {
+      "id": "input_dependency",
+      "name": "Independence from Chinese inputs",
+      "weight": 0.1,
+      "dealbreaker": false,
+      "score": 3,
+      "rationale": "Domestic plantation wood covers most raw wood (77.4% of supply, acacia 80% of domestic supply), but China is the largest supplier of imported wood products (39% of import value, about USD 1.1-1.2bn) and sources disagree on overall import dependence (one weak source says 70-80% of raw materials are imported). No data on hardware, fabric or foam. EU anti-dumping duties on Chinese plywood and decor paper make Chinese components a cost and origin risk.",
+      "fact_ids": [
+        "SUP-17",
+        "SUP-15",
+        "CN1-02",
+        "CN1-05",
+        "CN1-06",
+        "TAR-12",
+        "TAR-15"
+      ],
+      "condition": "Bills of materials of the products to move are checked with suppliers for Chinese panels, hardware and textiles, and their effect on origin and EU trade-defence duties."
+    },
+    {
+      "id": "trade_access",
+      "name": "Trade access to target markets",
+      "weight": 0.15,
+      "dealbreaker": false,
+      "score": 3,
+      "rationale": "The EVFTA has made about 84% of EU imports from Vietnam duty-free since 2020 and wood-product duties were cut to zero, but for wooden furniture the EU MFN duty is already 0%, so the gain versus China is small on the main lines. The EVFTA rule of origin for chapter 94 and current line-level EU duties were not found. Origin fraud scrutiny is high (all 12 inspected wood exporters breached origin rules).",
+      "fact_ids": [
+        "TAR-02",
+        "TAR-05",
+        "TAR-01",
+        "TAR-27",
+        "TAR-26"
+      ],
+      "condition": "Duties and EVFTA origin rules are confirmed line by line (Access2Markets, customs broker) for the products to be moved, including upholstered and metal-frame items."
+    },
+    {
+      "id": "regulatory_feasibility",
+      "name": "Regulatory feasibility of the chosen entry mode",
+      "weight": 0.1,
+      "dealbreaker": true,
+      "score": 4,
+      "rationale": "Sourcing needs no local entity: agents charge commissions of a few percent to 15% of order value; a representative office (liaison only, no trading) is licensed in 7 working days; a 100% foreign-owned company takes 2-4 months, and the 2025 Investment Law (in force 1 March 2026) lets the enterprise registration come first. The main regulatory constraint is EU-side: EUDR applies to large operators from 30 December 2026, with plot geolocation in due diligence statements; Vietnam is classified low risk (simplified due diligence).",
+      "fact_ids": [
+        "ENT-01",
+        "ENT-02",
+        "ENT-06",
+        "REG-09",
+        "ENT-15",
+        "ENT-20",
+        "ENT-21",
+        "REG-10",
+        "REG-13",
+        "REG-16",
+        "REG-21"
+      ],
+      "condition": "An EUDR due-diligence process (geolocation and legality data from Vietnamese suppliers) is in place before orders placed on the EU market after 30 December 2026."
+    },
+    {
+      "id": "infrastructure_logistics",
+      "name": "Infrastructure and logistics",
+      "weight": 0.1,
+      "dealbreaker": false,
+      "score": 3,
+      "rationale": "Ports are large and growing (Ho Chi Minh City 8.9 million TEU, Hai Phong system 8.2 million TEU in 2025), while transit times to Northern Europe from Vietnam range from 32 to 60 days depending on routing and sources, with no like-for-like comparison with China and climate and power shocks have hit industry (Typhoon Yagi about USD 2bn; 2023 northern power cuts about USD 1.4bn).",
+      "fact_ids": [
+        "LOC-17",
+        "LOC-22",
+        "OPX-12",
+        "OPX-13",
+        "OPX-16",
+        "RSK-16",
+        "RSK-17"
+      ],
+      "condition": "Inventory and replenishment plans absorb the lead times confirmed by forwarders for the chosen ports."
+    },
+    {
+      "id": "talent",
+      "name": "Labour and skills availability",
+      "weight": 0.1,
+      "dealbreaker": false,
+      "score": 3,
+      "rationale": "The sector is labour-intensive (e.g. 1,528 of 2,039 employees were manual workers at one maker) and wages are rising (Region I minimum wage VND 5.31 million from 2026; incomes up 8.5% y/y in Q1 2026); no data on labour availability or turnover in furniture clusters.",
+      "fact_ids": [
+        "SUP-07",
+        "OPX-01",
+        "OPX-08"
+      ],
+      "condition": "Supplier visits confirm workforce stability and capacity for the added volume."
+    },
+    {
+      "id": "risk_profile",
+      "name": "Risk profile",
+      "weight": 0.05,
+      "dealbreaker": false,
+      "score": 2,
+      "rationale": "Material compliance risks: 57% of wood-industry workers in ILO-surveyed areas had no labour contract and overtime breaches are common; origin washing of Chinese goods is rising; high-risk timber imports persist; US tariff policy on Vietnamese furniture changed several times in 2025-2026. Macro risk is moderate (IMF: inflation 3.6%, limited room for monetary easing).",
+      "fact_ids": [
+        "RSK-01",
+        "RSK-03",
+        "RSK-05",
+        "RSK-06",
+        "RSK-09",
+        "TAR-21",
+        "TAR-22",
+        "TAR-24",
+        "RSK-11",
+        "RSK-12"
+      ],
+      "condition": "Social audits and timber-origin traceability are written into supplier contracts."
+    }
+  ],
+  "thresholds": {
+    "go": 3.75,
+    "conditional": 2.75,
+    "min_coverage": 0.7
+  }
+}
