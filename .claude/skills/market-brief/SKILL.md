@@ -48,7 +48,8 @@ Run `uv run mebrief check-plan RUN_DIR` and fix until it passes.
 ## 3. Research (parallel)
 
 Launch one general-purpose subagent per section, all in the same message, in the background.
-Each prompt = the full text of `researcher.md` (next to this file) followed by:
+Each prompt starts with "Work from the repository root <absolute path>. First read
+`.claude/skills/market-brief/researcher.md` and follow it exactly." followed by:
 
 ```
 RUN_DIR: <path>   SECTION: <CODE> — <title>   SCOPE: <scope from init>

@@ -1,1 +1,130 @@
-# mebrief
+# mebrief — sourced market entry briefs for Southeast Asia
+
+**Question it answers:** *Should this company set up in Vietnam (or Thailand, Indonesia…), how, and under
+what conditions?*
+
+`mebrief` produces, in about half an hour of unattended work, the first draft of a market entry study that
+usually takes a consultant one to two days of desk research: market or production ecosystem, suppliers,
+competition, regulation and foreign ownership rules, tariffs and rules of origin (incl. the EU–Vietnam FTA),
+the China+1 angle, entry modes from lightest to heaviest, operating costs, North vs South, risks, and the
+questions only field interviews can settle — with a traceable **GO / NO-GO / GO UNDER CONDITIONS**.
+
+It is built for the desk-research phase of a market entry engagement. It does not replace field
+interviews, and its legal content must be validated by a local lawyer.
+
+## What makes it trustworthy
+
+The model researches and writes; plain Python code checks its work. Nothing the model says is taken on
+trust:
+
+| Requirement | How it is enforced |
+|---|---|
+| Every figure has a source | Facts are JSON records (claim, value, unit, period, URL, publisher, date, quote) validated against a schema. The brief cites fact ids; a checker flags any number without a citation or that does not match its cited fact. |
+| No invented sources or quotes | Every cited page is fetched again and the quote searched for on it. A quote not found drops the fact to *low* confidence. |
+| Confidence means something | *High* = authoritative source (statistics office, government, EU, international organisation) **and** under 3 years old **and** quote found on the page. Any missing condition caps it, and the reason is printed next to the fact. Source types are re-labelled from the domain, so a blog cannot pass as "official". |
+| Gaps are explicit | Every research question ends either as facts or as a "not found, to validate" entry with the queries tried. Gaps are listed in an annex and feed the field-interview questions. |
+| Contradictions are surfaced | Facts on the same metric and period that diverge by more than 10 % are grouped; the brief must cite all of them. |
+| Recommendation is traceable | Criteria and weights are fixed per intent ([rubrics](mebrief/rubrics)). The model scores each criterion only by citing facts; the GO / NO-GO follows a fixed rule in code. The full table is printed in the brief. |
+| Independent review | A second agent, with fresh context, re-opens the key sources and reviews every number before rendering. Open issues are printed in the brief. |
+| Measured | Each run logs duration, searches, sources, share of high-confidence facts and share of verified quotes to `logs/metrics.csv`. |
+
+## How it works
+
+```
+init ─▶ plan ─▶ research ×10 (parallel) ─▶ analyze ─▶ decide ─▶ write ─▶ check ─▶ review ─▶ render
+        LLM     LLM + web search            code        LLM+code   LLM      code     LLM       code
+```
+
+| Step | Who | Output |
+|---|---|---|
+| `init` | code | run folder, sections for the intent (SELL / PRODUCE / BOTH) |
+| plan | LLM | `plan.json`: 3–6 precise questions per section |
+| research | one LLM sub-agent per section, web search + fetch | `research/<SECTION>.json`: facts + not found |
+| `analyze` | code | `facts.json` (effective confidence, verification), `gaps.json`, `contradictions.json` |
+| decide | LLM scores criteria citing facts; code applies the rule | `decision.json` |
+| write | LLM | `draft.md` citing fact ids |
+| `check` | code | `brief_checks.json`: structure, citations, numbers vs facts, recommendation |
+| review | independent LLM sub-agent | `review.json` |
+| `render` | code | `brief.md`, `brief.html` (+ annexes and sources), `run.json`, `logs/metrics.csv` |
+
+### Engine: Claude Code today, Claude API next
+
+This version runs inside [Claude Code](https://claude.com/claude-code) as a skill
+([.claude/skills/market-brief](.claude/skills/market-brief)): no API key needed, it uses the Claude Code
+subscription, and it works from the Claude Code mobile app. All the deterministic parts live in the
+`mebrief` Python package, so a standalone engine on the Claude API (server-side web search, cost cap,
+per-brief cost tracking) can replace the orchestration without touching them.
+
+## Install
+
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone https://github.com/alexqn-hub/china-1.git && cd china-1
+uv sync
+uv run pytest          # offline tests
+```
+
+## Usage
+
+In Claude Code, from the repository:
+
+```
+/market-brief furniture PRODUCE fr "French furniture mid-cap, €200M revenue, sourcing from China" "Should we move 30% of sourcing to Vietnam?"
+```
+
+The deterministic steps can also be run by hand:
+
+```bash
+uv run mebrief init --sector cosmetics --intent SELL --lang en --profile "French premium skincare brand"
+uv run mebrief check-plan runs/<run>
+uv run mebrief analyze runs/<run>      # fetches sources; --offline to skip
+uv run mebrief decide runs/<run>
+uv run mebrief check runs/<run>
+uv run mebrief render runs/<run>
+```
+
+Countries are profiles in [mebrief/countries](mebrief/countries) (preferred source domains, regions, trade
+agreements, search hints — never figures). Vietnam is the reference; Thailand and Indonesia are
+starters.
+
+## Sample output
+
+<!-- SAMPLE -->
+
+## Results
+
+<!-- RESULTS -->
+
+## Limitations
+
+- **Desk research only.** Paywalled databases (Trade Map, Euromonitor, industry reports), Vietnamese-only
+  grey literature and anything learnt in conversations are out of reach. The field-interview section
+  exists for that reason.
+- **Legal content is indicative.** Investment, licensing and trade rules change often (Vietnam
+  reorganised ministries and provinces in 2025). Validate with a local lawyer before any decision.
+- **Verification is partial by design.** Only pages the environment can fetch are re-checked; others are
+  capped at *medium* confidence. In the cloud environment used for the samples, fetching is limited to a
+  list of about 20 primary-source domains.
+- **Scores are judgement, the rule is not.** The model's criterion scores cite facts but remain
+  judgement calls; the rubric and thresholds are explicit so they can be challenged and changed.
+- **No cost figure in Claude Code mode.** The run uses a subscription, so the metrics log duration,
+  searches and source quality but not euros per brief. The API engine will add that.
+- **Run-to-run variation.** Two runs on the same question can find different sources. Facts are saved
+  as JSON so runs can be compared.
+
+## Repository layout
+
+```
+.claude/skills/market-brief/   orchestration (SKILL.md) and prompts for researcher, writer, reviewer
+mebrief/                       deterministic pipeline: schemas, sources, quality, decision, verify, render
+mebrief/rubrics/               GO / NO-GO criteria and weights per intent
+mebrief/countries/             country profiles
+examples/                      sample briefs with their facts
+logs/metrics.csv               one line per generated brief
+tests/                         offline tests
+```
+
+## License
+
+MIT
