@@ -1,5 +1,6 @@
 """Deterministic quality rules: source typing, effective confidence, contradictions."""
 
+import re
 from collections import defaultdict
 from datetime import date
 from urllib.parse import urlparse
@@ -86,6 +87,12 @@ def effective_confidence(fact: Fact, source_type: str, check: dict | None, today
     return level, reasons
 
 
+def _unit_key(unit: str | None) -> str:
+    u = re.sub(r"\(.*?\)", "", (unit or "").lower())
+    u = re.sub(r"\b(about|approx\.?|over|more than|low end|lower bound|upper bound|of stated range)\b", "", u)
+    return re.sub(r"[^a-z0-9%$/]+", "", u)
+
+
 def find_contradictions(facts: list[Fact], tolerance: float = 0.10) -> list[dict]:
     """Facts sharing a metric and period whose values diverge by more than `tolerance`."""
     groups: dict[tuple, list[Fact]] = defaultdict(list)
@@ -96,7 +103,7 @@ def find_contradictions(facts: list[Fact], tolerance: float = 0.10) -> list[dict
     for (metric, period), group in groups.items():
         if len(group) < 2:
             continue
-        units = {(f.unit or "").strip().lower() for f in group}
+        units = {_unit_key(f.unit) for f in group}
         if len(units) > 1:
             out.append({"metric": metric, "period": period, "kind": "unit_mismatch",
                         "fact_ids": [f.id for f in group],

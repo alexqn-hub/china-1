@@ -50,14 +50,15 @@ def decide(rubric: dict, scores: DecisionScores, fact_ids: set[str]) -> dict:
         rec, rule = NO_GO, f"weighted score {weighted:.2f} < {t['conditional']}"
 
     def impact(cid: str) -> float:
+        """How much a criterion holds the case back: weight x distance to a favourable score (4)."""
         s = given[cid].score
-        return criteria[cid]["weight"] * (abs(s - 3) if s is not None else 1.5)
+        return criteria[cid]["weight"] * (4 - s if s is not None else 2)
 
     if rec == CONDITIONAL:
         pool = [cid for cid in criteria if given[cid].condition and (given[cid].score or 0) <= 3]
         drivers = sorted(pool or criteria, key=impact, reverse=True)[:3]
     elif rec == NO_GO:
-        drivers = sorted((cid for cid in criteria if (given[cid].score or 3) <= 3), key=impact, reverse=True)[:3]
+        drivers = sorted(criteria, key=impact, reverse=True)[:3]
     else:
         drivers = sorted(criteria, key=lambda cid: criteria[cid]["weight"] * (given[cid].score or 0),
                          reverse=True)[:3]

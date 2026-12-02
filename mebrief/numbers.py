@@ -4,15 +4,16 @@ import re
 from dataclasses import dataclass
 
 _NUM = re.compile(
-    r"(?<![\w.,/-])("
+    r"(?<![\w.,/])("
     r"\d{1,3}(?:[,   ]\d{3})+(?:[.,]\d+)?"   # 1,234,567.8 / 1 234 567,8
     r"|\d{1,3}(?:\.\d{3}){2,}(?:,\d+)?"                # 1.234.567,8
     r"|\d+(?:[.,]\d+)?"                                # 1234.5 / 12,5
     r")(?!\d)(\s?%)?"
 )
 _LEGAL_REF = re.compile(r"\b\d+/\d{4}(?:/[A-Z\-ĐđQH0-9]+)?")
-_FACT_REF = re.compile(r"\[[A-Z][A-Z0-9]{2}-\d{2,3}(?:\s*,\s*[A-Z][A-Z0-9]{2}-\d{2,3})*\]")
-_HS_CODE = re.compile(r"\b(?:HS|SH|chapter|chapitre|heading|position)\s*\d+(?:[.\s]\d+)*", re.I)
+_FACT_REF = re.compile(r"\[[A-Z][A-Z0-9]{2}-\d{2,3}(?:\s*,\s*[A-Z][A-Z0-9]{2}-\d{2,3})*(?:\s*[,;][^\]\[]{1,40})?\]")
+_HS_CODE = re.compile(r"\b(?:HS|SH|CN|NC|chapters?|chapitres?|headings?|positions?)\s*\d+(?:[.\s]\d+)*"
+                      r"|\b\d{4}(?:[ .]\d{2}){1,2}(?!\d)", re.I)
 
 
 @dataclass(frozen=True)

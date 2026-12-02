@@ -5,7 +5,7 @@ import re
 from mebrief import numbers
 from mebrief.sections import brief_headings
 
-CITATION = re.compile(r"\[([A-Z][A-Z0-9]{2}-\d{2,3}(?:\s*,\s*[A-Z][A-Z0-9]{2}-\d{2,3})*)\]")
+CITATION = re.compile(r"\[([A-Z][A-Z0-9]{2}-\d{2,3}(?:\s*,\s*[A-Z][A-Z0-9]{2}-\d{2,3})*)(?:\s*[,;]\s*([^\]\[]{1,40}))?\]")
 HEADING = re.compile(r"^##\s+(\d+)\.\s*(.*)$", re.M)
 LABELS = re.compile(r"NO-GO|GO UNDER CONDITIONS|GO SOUS CONDITIONS|\bGO\b")
 LABEL_FR = {"GO UNDER CONDITIONS": "GO SOUS CONDITIONS"}
@@ -43,7 +43,9 @@ def _fact_numbers(fact: dict) -> list[float]:
     return vals
 
 
-def check_brief(draft: str, facts: list[dict], decision: dict, intent: str, lang: str) -> dict:
+def check_brief(draft: str, facts: list[dict], decision: dict, intent: str, lang: str,
+                given_numbers: list[float] | None = None) -> dict:
+    """given_numbers: numbers from the request itself (e.g. "move 30% of sourcing"), allowed uncited."""
     by_id = {f["id"]: f for f in facts}
     errors, warnings = [], []
     sections = split_sections(draft)
@@ -84,6 +86,9 @@ def check_brief(draft: str, facts: list[dict], decision: dict, intent: str, lang
             if not nums:
                 continue
             ids = [i for i in cited_ids(unit) if i in by_id]
+            nums = [n for n in nums if not numbers.matches(n, given_numbers or [])]
+            if not nums:
+                continue
             n_numbers += len(nums)
             if not ids:
                 warnings.append({"kind": "uncited_number", "location": f"section {num}",

@@ -25,3 +25,7 @@ def test_matching_rounding_and_scale():
     assert matches(extract("about 16.3 billion")[0], [16_300_000_000])
     assert matches(extract("16.3")[0], [16.27])
     assert not matches(extract("17.5")[0], [16.3])
+
+
+def test_ranges_keep_both_bounds():
+    assert values("70-80% of inputs") == [70, 80]

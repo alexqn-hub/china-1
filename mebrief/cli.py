@@ -10,7 +10,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from mebrief import decision as decision_mod
-from mebrief import quality, render, sources, verify
+from mebrief import numbers, quality, render, sources, verify
 from mebrief.run import Run, load_country, load_rubric, now, read_json, slugify, write_json
 from mebrief.schemas import BriefRequest, DecisionScores, ResearchPlan, Review, SectionResearch
 from mebrief.sections import brief_headings, research_sections
@@ -189,7 +189,8 @@ def cmd_check(a) -> None:
     if not run.draft.exists():
         _fail(f"{run.draft} not found")
     draft = run.draft.read_text()
-    report = verify.check_brief(draft, read_json(run.facts), read_json(run.decision), req.intent, req.lang)
+    given = [n.value for n in numbers.extract(f"{req.company_profile} {req.question or ''}")]
+    report = verify.check_brief(draft, read_json(run.facts), read_json(run.decision), req.intent, req.lang, given)
     report["warnings"] += verify.check_contradictions_surfaced(draft, read_json(run.contradictions))
     write_json(run.checks, report)
     for e in report["errors"]:

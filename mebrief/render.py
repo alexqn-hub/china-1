@@ -172,7 +172,8 @@ def build_html(markdown_text: str, facts: list[dict], title: str, label: str) ->
     def cite(m: re.Match) -> str:
         links = "".join(f'<a class="c-{conf.get(i, "low")}" href="#{i}" title="confidence: {conf.get(i, "?")}">'
                         f"{i}</a>" for i in (x.strip() for x in m.group(1).split(",")))
-        return f'<sup class="cite">{links}</sup>'
+        note = f" <em>{html.escape(m.group(2))}</em>" if m.group(2) else ""
+        return f'<sup class="cite">{links}{note}</sup>'
 
     body = md_lib.markdown(markdown_text, extensions=["tables", "sane_lists"])
     body = CITATION.sub(cite, body)
