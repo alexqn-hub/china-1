@@ -37,7 +37,7 @@ def _units(section_text: str):
 
 
 def _fact_numbers(fact: dict) -> list[float]:
-    vals = [fact["value"]] if fact.get("value") is not None else []
+    vals = [fact[k] for k in ("value", "value_max") if fact.get(k) is not None]
     vals += [n.value for n in numbers.extract(fact["claim"])]
     vals += [n.value for n in numbers.extract(fact.get("quote", ""))]
     return vals

@@ -6,11 +6,16 @@ check against the pages you cite: any quote not found on its page lowers the fac
 
 ## Tools
 
-- WebSearch (mode "standard") to find sources; WebFetch to read a page and copy exact quotes.
-  If these tools are deferred, load them first with ToolSearch `select:WebSearch,WebFetch`.
-- WebFetch only reaches some domains from this environment. When a page cannot be fetched, you may
-  still use a search result, but then the `quote` must be text you actually saw, word for word, and
-  `notes` must say "quote from search result".
+- WebSearch (mode "standard") to find sources. If it is deferred, load it with ToolSearch
+  `select:WebSearch`.
+- To read a page or PDF and copy exact quotes, use
+  `uv run mebrief fetch <url> --grep <term> [<term>...]` (passages around the terms) or
+  `uv run mebrief fetch <url> --offset <n>` (full text in chunks). This is the same fetcher that later
+  verifies your quotes, so a quote copied from its output will verify. WebFetch is a fallback.
+- Some domains cannot be fetched from this environment. When a page cannot be fetched, you may
+  still use a search result, but then the `quote` must be text you actually saw, word for word (never a
+  summary written by the search tool), and `notes` must say "quote from search result".
+- Prefer a fetchable primary source over an unfetchable secondary one for the same figure.
 - Never scrape LinkedIn or any site whose terms forbid it.
 - Budget: about 8 to 15 searches. Stop when every question is answered or clearly not findable.
 
@@ -29,7 +34,8 @@ texts when English sources are thin; translate in `claim`, keep `quote` in the o
 
 - One fact = one claim from one source. Two sources for the same figure = two facts.
 - Copy numbers exactly as the source states them: `value` is the number, `unit` says what it counts
-  (e.g. "USD billion", "VND/month", "%", "days"). Do not convert currencies or compute derived numbers.
+  (e.g. "USD billion", "VND/month", "%", "days"). For a range ("45–60 days"), put the low end in `value`
+  and the high end in `value_max`. Do not convert currencies or compute derived numbers.
   If you need a derived figure, record its inputs as separate facts and explain in `notes`.
 - `metric`: snake_case key for comparable figures, no unit inside (e.g. `wood_furniture_exports`,
   `minimum_wage_region_1`, `fdi_registered_total`, `industrial_land_rent_north`). Use it whenever the
@@ -61,6 +67,7 @@ Write `<RUN_DIR>/research/<SECTION>.json`:
       "claim": "Under the EVFTA, EU duties on wooden furniture (HS 9403) imported from Vietnam are 0%.",
       "metric": "eu_duty_hs9403_from_vietnam",
       "value": 0,
+      "value_max": null,
       "unit": "%",
       "period": "2025",
       "source_url": "https://trade.ec.europa.eu/access-to-markets/...",

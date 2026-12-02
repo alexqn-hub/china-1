@@ -64,6 +64,30 @@ def cmd_check_plan(a) -> None:
     print(f"Plan OK: {len(plan.question_ids())} questions over {len(got)} sections.")
 
 
+def cmd_fetch(a) -> None:
+    page = sources.fetch(a.url)
+    if page["status"] != "ok":
+        _fail(f"{page['status']} {page.get('http_status') or ''} {page.get('error', '')}".strip())
+    text = " ".join(page["text"].split())
+    if a.grep:
+        terms = [t.lower() for t in a.grep]
+        low = text.lower()
+        hits = sorted({i for t in terms for i in range(len(low)) if low.startswith(t, i)})
+        shown = -1
+        for i in hits[:40]:
+            if i <= shown:
+                continue
+            start, end = max(0, i - a.context), min(len(text), i + a.context)
+            print(f"…{text[start:end]}…\n")
+            shown = end
+        if not hits:
+            print("no match")
+    else:
+        print(text[a.offset:a.offset + a.max_chars])
+        if len(text) > a.offset + a.max_chars:
+            print(f"\n[{len(text)} chars in total; use --offset or --grep]")
+
+
 def cmd_check_research(a) -> None:
     path = Path(a.file)
     research = _validate(path, SectionResearch)
@@ -275,6 +299,14 @@ def main(argv: list[str] | None = None) -> None:
             s.add_argument("--offline", action="store_true", help="skip fetching sources")
         if name == "render":
             s.add_argument("--force", action="store_true")
+
+    f = sub.add_parser("fetch", help="print the text of a web page or PDF (cached), to copy exact quotes")
+    f.add_argument("url")
+    f.add_argument("--grep", nargs="+", help="show passages containing these terms")
+    f.add_argument("--context", type=int, default=300)
+    f.add_argument("--offset", type=int, default=0)
+    f.add_argument("--max-chars", type=int, default=6000)
+    f.set_defaults(fn=cmd_fetch)
 
     r = sub.add_parser("check-research", help="validate one research/<SECTION>.json file")
     r.add_argument("file")

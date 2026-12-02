@@ -94,6 +94,7 @@ class Fact(Strict):
     claim: str = Field(min_length=10)
     metric: str | None = Field(default=None, pattern=r"^[a-z0-9_]+$")
     value: float | None = None
+    value_max: float | None = Field(default=None, description="upper bound when the source gives a range")
     unit: str | None = None
     period: str | None = None
     source_url: HttpUrl
@@ -123,6 +124,8 @@ class Fact(Strict):
     def _consistency(self):
         if not self.id.startswith(self.section + "-"):
             raise ValueError(f"fact {self.id} does not belong to section {self.section}")
+        if self.value_max is not None and (self.value is None or self.value_max < self.value):
+            raise ValueError(f"fact {self.id}: value_max needs a lower value <= value_max")
         if self.value is not None and not self.unit:
             raise ValueError(f"fact {self.id} has a value but no unit")
         return self
