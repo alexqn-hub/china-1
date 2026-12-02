@@ -115,5 +115,6 @@ uv run mebrief render RUN_DIR
 ```
 
 Give the user: the recommendation and its three drivers, the metrics line printed by `render`, the main
-gaps, and send `RUN_DIR/brief.html` (SendUserFile when available). Note that the legal content must be
+gaps, and send `RUN_DIR/brief_app.html` (interactive: decision simulator, filterable facts, sources) and
+`RUN_DIR/brief.html` (static) with SendUserFile when available. Note that the legal content must be
 validated by a local lawyer or advisor.

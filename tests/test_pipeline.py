@@ -78,6 +78,12 @@ def test_full_offline_run(run_dir, capsys):
     assert metrics["searches"] == 20 and metrics["gaps"] == 1
     assert Path("logs/metrics.csv").exists()
 
+    app = (run_dir / "brief_app.html").read_text()
+    raw = app.split('<script type="application/json" id="data">')[1].split("</script>")[0]
+    data = json.loads(raw)
+    assert "__DATA__" not in app and "</" not in raw
+    assert {f["id"] for f in data["facts"]} >= {"CAP-01", "OPX-02"}
+
 
 def test_check_rejects_wrong_recommendation(run_dir):
     main(["analyze", str(run_dir), "--offline"])

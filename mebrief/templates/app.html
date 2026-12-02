@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="__LANG__"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  consultancy working paper: exact, sober, every number one tap from its source
+   IDEA   an engineering datasheet for a decision: criteria as dials you can turn
+   PICTURE the decision simulator itself, live verdict beside the criteria
+   COLOUR cobalt title strip, white sheet, black ink; green / amber / red only for confidence and verdict
+   TYPE   Space Grotesk 600 for titles and figures, Inter for text
+   LAYOUT strip, tabs, then one view at a time; verdict panel sticks beside criteria on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mute:light-dark(#5a6172,#9aa3b8);
+--line:light-dark(#dfe3ee,#232a40);--zone:light-dark(#eef2ff,#121831);--cob:#1240e0;--cobink:#ffffff;
+--hi:light-dark(#17803d,#3fbf6a);--me:light-dark(#b26b00,#e0a33a);--lo:light-dark(#c42b2b,#ef6262)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.strip{background:var(--cob);color:var(--cobink);padding:clamp(20px,3vw,40px) max(5vw,16px) 0}
+.strip .meta{font-size:14px;opacity:.85;max-width:70ch}
+.strip h1{font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:.3em 0 .35em;text-wrap:balance}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:18px}
+.tabs a{flex:none;color:var(--cobink);text-decoration:none;padding:12px 16px;font-weight:600;font-size:15px;border-radius:8px 8px 0 0;opacity:.8}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+.band{padding:clamp(20px,3vw,44px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:var(--zone);border-radius:10px;padding:14px 16px}
+.kpi .fig-n{font-size:clamp(24px,3vw,32px);line-height:1.1}.kpi .l{font-size:13px;color:var(--mute)}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.verdict{position:sticky;top:16px;border:2px solid var(--ink);border-radius:12px;padding:18px}
+.verdict .rec{font-family:"Space Grotesk";font-size:30px;line-height:1.05;margin:.2em 0}
+.verdict .why{font-size:14px;color:var(--mute)}
+.GO{color:var(--hi)}.COND{color:var(--me)}.NOGO{color:var(--lo)}
+.crit{border-top:1px solid var(--line);padding:14px 0}
+.crit h3{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.crit h3 small{font:500 13px Inter;color:var(--mute);white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;min-width:44px;height:40px;text-align:center;font-weight:600;font-size:15px;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--cob);color:#fff}
+.seg button:focus-visible,.wt input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+.wt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.wt input{width:140px;accent-color:var(--cob)}
+.wt output{font-variant-numeric:tabular-nums;width:3.2em;color:var(--ink);font-weight:600;white-space:nowrap}
+.str{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);width:160px}
+.str i{display:block}.h{background:var(--hi)}.m{background:var(--me)}.lw{background:var(--lo)}
+.strl{font-size:13px;color:var(--mute);white-space:nowrap}
+details{margin-top:8px}summary{cursor:pointer;font-size:14px;color:var(--cob);font-weight:500;padding:6px 0}
+details p{margin:.4em 0;font-size:15px;max-width:75ch}
+.chip{all:unset;cursor:pointer;display:inline-block;font:600 12px/1 Inter;color:#fff;padding:5px 7px;border-radius:5px;margin:2px 3px 2px 0}
+.chip.high{background:var(--hi)}.chip.medium{background:var(--me)}.chip.low{background:var(--lo)}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px;margin-top:12px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filters input,.filters select{font:16px Inter;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.filters input{flex:1 1 220px}
+.count{font-size:14px;color:var(--mute);margin-bottom:8px}
+.fact{all:unset;display:block;cursor:pointer;border-top:1px solid var(--line);padding:12px 0;width:100%}
+.fact .c{font-size:15px}.fact .s{font-size:13px;color:var(--mute)}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--bg);border-left:1px solid var(--line);
+box-shadow:-8px 0 30px rgba(0,0,0,.15);padding:20px;overflow-y:auto;transform:translateX(105%);transition:transform .2s;z-index:10}
+.drawer.open{transform:none}
+.drawer h2{font-size:20px;margin:.2em 0 .6em}
+.drawer blockquote{margin:12px 0;padding:10px 14px;background:var(--zone);border-left:3px solid var(--cob);font-size:15px}
+.drawer dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;font-size:14px}
+.drawer dt{color:var(--mute)}.drawer dd{margin:0;overflow-wrap:anywhere}
+.close{float:right}
+article{max-width:860px}
+article h2{font-size:22px;margin-top:1.8em;border-bottom:1px solid var(--line);padding-bottom:4px}
+article table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+article th{background:var(--zone)}
+article blockquote{margin:1rem 0;padding:.7rem 1rem;background:var(--zone);border-left:3px solid var(--cob)}
+article sup.cite a{font-size:11px;text-decoration:none;padding:1px 4px;border-radius:3px;margin-left:1px;color:#fff;cursor:pointer}
+article .c-high{background:var(--hi)}article .c-medium{background:var(--me)}article .c-low{background:var(--lo)}
+article .badge{font-weight:700}
+.list h3{font-size:18px;margin:1.4em 0 .4em}
+.list li{margin:.4em 0;max-width:80ch}
+.note{font-size:13px;color:var(--mute);margin-top:28px;max-width:80ch}
+@media(max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}.verdict{position:static;order:-1}}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+</style></head><body>
+<header class="strip">
+  <div class="meta" id="meta"></div>
+  <h1 id="title"></h1>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main>
+  <section class="band" id="v-decision"></section>
+  <section class="band" id="v-facts" hidden></section>
+  <section class="band" id="v-gaps" hidden></section>
+  <section class="band" id="v-brief" hidden><article id="brief">__BRIEF__</article></section>
+</main>
+<aside class="drawer" id="drawer" aria-hidden="true" tabindex="-1"></aside>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const FR = D.lang === 'fr';
+const T = FR ? {
+  decision:'Décision', facts:'Faits', gaps:'Lacunes', brief:'Étude complète',
+  weighted:'Note pondérée', coverage:'Poids documenté', nfacts:'Faits sourcés', verified:'Citations vérifiées',
+  verdict:'Verdict', reset:'Revenir à l’étude', changed:'Simulation modifiée', weight:'Poids',
+  strength:'Solidité des faits', high:'élevée', medium:'moyenne', low:'faible', rationale:'Appréciation et faits',
+  condition:'Condition', na:'n/a', search:'Rechercher un fait, une source…', allconf:'Toutes confiances',
+  allsec:'Toutes sections', allver:'Toute vérification', shown:'faits affichés', source:'Source', publisher:'Éditeur',
+  date:'Date', type:'Type', conf:'Confiance', why:'Pourquoi', check:'Vérification', value:'Valeur', period:'Période',
+  open:'Ouvrir la source', close:'Fermer', contradictions:'Contradictions entre sources', notfound:'Non trouvé, à valider',
+  searched:'Recherches', dealbreaker:'critère éliminatoire', breaker:'Critère éliminatoire noté 2 ou moins',
+  ruleGo:'Note ≥ seuil GO, aucun critère sous 3, poids documenté suffisant', ruleCond:'Note ≥ seuil conditionnel',
+  ruleNo:'Note sous le seuil conditionnel', company:'Entreprise', question:'Question',
+  vq:{exact:'citation vérifiée sur la page',close:'citation vérifiée (approx.)',absent:'citation NON trouvée sur la page',unverified:'page non vérifiée'},
+  note:'Simulation : la règle de décision est la même que dans l’outil. Les notes d’origine citent leurs faits ; une note modifiée ici n’en cite aucun.',
+  recs:{'GO':'GO','GO UNDER CONDITIONS':'GO SOUS CONDITIONS','NO-GO':'NO-GO'}
+} : {
+  decision:'Decision', facts:'Facts', gaps:'Gaps', brief:'Full brief',
+  weighted:'Weighted score', coverage:'Weight documented', nfacts:'Sourced facts', verified:'Quotes verified',
+  verdict:'Verdict', reset:'Back to the brief', changed:'Simulation changed', weight:'Weight',
+  strength:'Strength of facts', high:'high', medium:'medium', low:'low', rationale:'Assessment and facts',
+  condition:'Condition', na:'n/a', search:'Search a fact, a source…', allconf:'All confidence',
+  allsec:'All sections', allver:'All verification', shown:'facts shown', source:'Source', publisher:'Publisher',
+  date:'Date', type:'Type', conf:'Confidence', why:'Why', check:'Verification', value:'Value', period:'Period',
+  open:'Open source', close:'Close', contradictions:'Contradictions between sources', notfound:'Not found, to validate',
+  searched:'Searches', dealbreaker:'dealbreaker', breaker:'Dealbreaker scored 2 or less',
+  ruleGo:'Score ≥ GO threshold, no criterion below 3, enough weight documented', ruleCond:'Score ≥ conditional threshold',
+  ruleNo:'Score below conditional threshold', company:'Company', question:'Question',
+  vq:{exact:'quote verified on page',close:'quote approximately verified',absent:'quote NOT found on page',unverified:'page not checked'},
+  note:'Simulation: same decision rule as the tool. Original scores cite their facts; a score changed here cites none.',
+  recs:{'GO':'GO','GO UNDER CONDITIONS':'GO UNDER CONDITIONS','NO-GO':'NO-GO'}
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId = Object.fromEntries(D.facts.map(f => [f.id, f]));
+const cls = r => r === 'GO' ? 'GO' : r === 'NO-GO' ? 'NOGO' : 'COND';
+const pct = x => Math.round(x * 100) + '%';
+const num = x => x.toLocaleString(FR ? 'fr-FR' : 'en-GB', {maximumFractionDigits: 2});
+const chips = ids => ids.map(i => `<button class="chip ${esc(byId[i]?.confidence || 'low')}" data-f="${esc(i)}">${esc(i)}</button>`).join('');
+
+document.getElementById('meta').innerHTML =
+  `${esc(T.company)} : ${esc(D.request.company_profile)}<br>${esc(T.question)} : ${esc(D.request.question || '—')}`;
+document.getElementById('title').textContent =
+  `${D.request.sector} — ${D.request.country} : ${T.recs[D.decision.recommendation]}`;
+const views = ['decision', 'facts', 'gaps', 'brief'];
+document.getElementById('tabs').innerHTML = views.map(v => `<a href="#${v}" data-v="${v}">${esc(T[v])}</a>`).join('');
+
+const base = D.decision.criteria.map(c => ({...c}));
+let crit = base.map(c => ({...c}));
+
+function decide(cs) {
+  const th = D.decision.thresholds, total = cs.reduce((a, c) => a + c.weight, 0);
+  const sc = cs.filter(c => c.score != null), sw = sc.reduce((a, c) => a + c.weight, 0);
+  const cov = total ? sw / total : 0, w = sw ? sc.reduce((a, c) => a + c.weight * c.score, 0) / sw : 0;
+  const minS = sc.length ? Math.min(...sc.map(c => c.score)) : 0;
+  const brk = sc.filter(c => c.dealbreaker && c.score <= 2), unsc = cs.filter(c => c.dealbreaker && c.score == null);
+  let rec, why;
+  if (brk.length) { rec = 'NO-GO'; why = `${T.breaker} : ${brk.map(c => c.name).join(', ')}`; }
+  else if (w >= th.go && minS >= 3 && cov >= th.min_coverage && !unsc.length) { rec = 'GO'; why = T.ruleGo; }
+  else if (w >= th.conditional) { rec = 'GO UNDER CONDITIONS'; why = `${T.ruleCond} (${th.conditional})`; }
+  else { rec = 'NO-GO'; why = `${T.ruleNo} (${th.conditional})`; }
+  return {rec, why, w, cov};
+}
+
+function strength(ids) {
+  const n = {high: 0, medium: 0, low: 0};
+  ids.forEach(i => byId[i] && n[byId[i].confidence]++);
+  const t = n.high + n.medium + n.low || 1;
+  return `<span class="str" aria-hidden="true"><i class="h" style="width:${n.high / t * 100}%"></i><i class="m" style="width:${n.medium / t * 100}%"></i><i class="lw" style="width:${n.low / t * 100}%"></i></span>
+    <span class="strl">${n.high} ${T.high} · ${n.medium} ${T.medium} · ${n.low} ${T.low}</span>`;
+}
+
+function renderDecision() {
+  const m = D.metrics;
+  const el = document.getElementById('v-decision');
+  el.innerHTML = `
+  <div class="kpis">
+    <div class="kpi"><div class="fig-n">${num(D.decision.weighted_score)} / 5</div><div class="l">${T.weighted}</div></div>
+    <div class="kpi"><div class="fig-n">${pct(D.decision.coverage)}</div><div class="l">${T.coverage}</div></div>
+    <div class="kpi"><div class="fig-n">${D.facts.length}</div><div class="l">${T.nfacts}</div></div>
+    <div class="kpi"><div class="fig-n">${pct(m.share_quotes_verified || 0)}</div><div class="l">${T.verified}</div></div>
+  </div>
+  <div class="sim">
+    <div id="crits">${crit.map((c, i) => `
+      <div class="crit">
+        <h3><span>${esc(c.name)}${c.dealbreaker ? ` <span title="${esc(T.dealbreaker)}">⚑</span>` : ''}</span><small>${T.weight} ${pct(base[i].weight)}</small></h3>
+        <div class="row">
+          <div class="seg" role="group" aria-label="${esc(c.name)}">${[1, 2, 3, 4, 5, null].map(s =>
+            `<button data-i="${i}" data-s="${s}" aria-pressed="false">${s ?? T.na}</button>`).join('')}</div>
+          <label class="wt">${T.weight}<input type="range" min="0" max="40" step="5" data-w="${i}" value="${Math.round(c.weight * 100)}"><output id="wo${i}"></output></label>
+        </div>
+        <div class="row" style="margin-top:8px"><span class="strl">${T.strength}</span>${strength(c.fact_ids)}</div>
+        <details><summary>${T.rationale}</summary><p>${esc(c.rationale)}</p>
+          ${c.condition ? `<p><b>${T.condition} :</b> ${esc(c.condition)}</p>` : ''}<p>${chips(c.fact_ids)}</p></details>
+      </div>`).join('')}</div>
+    <div class="verdict" aria-live="polite"><div class="strl">${T.verdict}</div><div class="rec" id="rec"></div>
+      <div class="kpi" style="background:none;padding:0"><span class="fig-n" id="ws"></span> <span class="l">${T.weighted}</span></div>
+      <p class="why" id="why"></p><p class="why" id="chg"></p><button class="btn" id="reset">${T.reset}</button></div>
+  </div><p class="note">${T.note}</p>`;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.seg button');
+    if (b) { const s = b.dataset.s; crit[+b.dataset.i].score = s === 'null' ? null : +s; update(); }
+  });
+  el.addEventListener('input', e => {
+    if (e.target.dataset.w != null) { crit[+e.target.dataset.w].weight = +e.target.value / 100; update(); }
+  });
+  document.getElementById('reset').onclick = () => { crit = base.map(c => ({...c})); update(true); };
+  update();
+}
+
+function update(resetInputs) {
+  crit.forEach((c, i) => {
+    document.querySelectorAll(`.seg button[data-i="${i}"]`).forEach(b =>
+      b.setAttribute('aria-pressed', String((b.dataset.s === 'null' ? null : +b.dataset.s) === c.score)));
+    const r = document.querySelector(`input[data-w="${i}"]`);
+    if (resetInputs) r.value = Math.round(c.weight * 100);
+    document.getElementById('wo' + i).textContent = Math.round(c.weight * 100) + '%';
+  });
+  const d = decide(crit);
+  const rec = document.getElementById('rec');
+  rec.textContent = T.recs[d.rec]; rec.className = 'rec ' + cls(d.rec);
+  document.getElementById('ws').textContent = num(Math.round(d.w * 100) / 100) + ' / 5';
+  document.getElementById('why').textContent = `${d.why} · ${T.coverage} ${pct(d.cov)}`;
+  const changed = crit.some((c, i) => c.score !== base[i].score || c.weight !== base[i].weight);
+  document.getElementById('chg').textContent = changed ? T.changed : '';
+}
+
+function renderFacts() {
+  const secs = [...new Set(D.facts.map(f => f.section))];
+  const el = document.getElementById('v-facts');
+  el.innerHTML = `<div class="filters">
+    <input id="q" type="search" placeholder="${esc(T.search)}" aria-label="${esc(T.search)}">
+    <select id="fc"><option value="">${T.allconf}</option>${['high', 'medium', 'low'].map(c => `<option value="${c}">${T[c]}</option>`).join('')}</select>
+    <select id="fs"><option value="">${T.allsec}</option>${secs.map(s => `<option value="${s}">${esc(s)} — ${esc(D.sections[s] || '')}</option>`).join('')}</select>
+    <select id="fv"><option value="">${T.allver}</option>${Object.entries(T.vq).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select>
+  </div><div class="count" id="cnt"></div><div id="fl"></div>`;
+  const draw = () => {
+    const q = document.getElementById('q').value.toLowerCase(), c = document.getElementById('fc').value,
+      s = document.getElementById('fs').value, v = document.getElementById('fv').value;
+    const rows = D.facts.filter(f => (!c || f.confidence === c) && (!s || f.section === s) &&
+      (!v || f.verification.quote === v) &&
+      (!q || (f.claim + ' ' + f.publisher + ' ' + f.source_title + ' ' + f.id).toLowerCase().includes(q)));
+    document.getElementById('cnt').textContent = `${rows.length} ${T.shown}`;
+    document.getElementById('fl').innerHTML = rows.map(f => `<button class="fact" data-f="${esc(f.id)}">
+      <span class="chip ${esc(f.confidence)}">${esc(f.id)}</span> <span class="c">${esc(f.claim)}</span>
+      <div class="s">${esc(f.publisher)} · ${esc(f.source_date || 'n.d.')} · ${esc(T.vq[f.verification.quote] || '')}</div></button>`).join('');
+  };
+  el.addEventListener('input', draw);
+  draw();
+}
+
+function renderGaps() {
+  const bySec = {};
+  D.gaps.forEach(g => (bySec[g.section] ??= []).push(g));
+  document.getElementById('v-gaps').innerHTML = `<div class="list">
+    <h2>${T.notfound}</h2>${Object.entries(bySec).map(([s, gs]) => `<h3>${esc(s)} — ${esc(D.sections[s] || '')}</h3><ul>${
+      gs.map(g => `<li><b>${esc(g.question)}</b><br>${esc(g.note)}<br><span class="strl">${T.searched} : ${esc(g.searched.slice(0, 3).join(' ; '))}</span></li>`).join('')}</ul>`).join('')}
+    <h2>${T.contradictions}</h2><ul>${D.contradictions.map(c =>
+      `<li><b>${esc(c.metric)}</b> (${esc(c.period || 'n/a')}) : ${esc(c.values.join(' ; '))}<br>${chips(c.fact_ids)}</li>`).join('')}</ul></div>`;
+}
+
+const drawer = document.getElementById('drawer');
+function openFact(id) {
+  const f = byId[id]; if (!f) return;
+  const val = f.value == null ? '—' : `${num(f.value)}${f.value_max != null ? '–' + num(f.value_max) : ''} ${f.unit || ''}`;
+  drawer.innerHTML = `<button class="btn close" id="cl">${T.close}</button>
+    <span class="chip ${esc(f.confidence)}">${esc(f.id)}</span><h2>${esc(f.claim)}</h2>
+    <blockquote>« ${esc(f.quote)} »</blockquote>
+    <dl><dt>${T.value}</dt><dd>${esc(val)}</dd><dt>${T.period}</dt><dd>${esc(f.period || '—')}</dd>
+    <dt>${T.publisher}</dt><dd>${esc(f.publisher)}</dd><dt>${T.source}</dt><dd>${esc(f.source_title)}</dd>
+    <dt>${T.date}</dt><dd>${esc(f.source_date || 'n.d.')}</dd><dt>${T.type}</dt><dd>${esc(f.source_type)}</dd>
+    <dt>${T.conf}</dt><dd>${esc(T[f.confidence])}</dd><dt>${T.why}</dt><dd>${esc(f.confidence_reasons.join(' ; ') || '—')}</dd>
+    <dt>${T.check}</dt><dd>${esc(T.vq[f.verification.quote] || '')}</dd></dl>
+    ${f.notes ? `<p class="strl">${esc(f.notes)}</p>` : ''}
+    <p><a href="${esc(f.source_url)}" target="_blank" rel="noopener">${T.open} ↗</a></p>`;
+  drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); drawer.focus();
+  document.getElementById('cl').onclick = closeFact;
+}
+function closeFact() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+document.addEventListener('keydown', e => e.key === 'Escape' && closeFact());
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-f]');
+  if (t) { openFact(t.dataset.f); return; }
+  const a = e.target.closest('article sup.cite a');
+  if (a) { e.preventDefault(); openFact(a.textContent.trim()); }
+});
+
+function route() {
+  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'decision';
+  views.forEach(x => { document.getElementById('v-' + x).hidden = x !== v; });
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+window.addEventListener('hashchange', route);
+renderDecision(); renderFacts(); renderGaps(); route();
+}
+</script>
+</body></html>

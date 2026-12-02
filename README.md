@@ -45,7 +45,7 @@ init ─▶ plan ─▶ research ×10 (parallel) ─▶ analyze ─▶ decide �
 | write | LLM | `draft.md` citing fact ids |
 | `check` | code | `brief_checks.json`: structure, citations, numbers vs facts, recommendation |
 | review | independent LLM sub-agent | `review.json` |
-| `render` | code | `brief.md`, `brief.html` (+ annexes and sources), `run.json`, `logs/metrics.csv` |
+| `render` | code | `brief.md`, `brief.html` (+ annexes and sources), `brief_app.html` (interactive), `run.json`, `logs/metrics.csv` |
 
 ### Engine: Claude Code today, Claude API next
 
@@ -92,7 +92,7 @@ starters.
 
 First test case, in French: *French furniture mid-cap (≈ €200M revenue) sourcing from China — should it
 move about 30 % of its sourcing to Vietnam?* Full output in
-[examples/furniture-china-plus-one-fr](examples/furniture-china-plus-one-fr) (`brief.html` to read,
+[examples/furniture-china-plus-one-fr](examples/furniture-china-plus-one-fr) (`brief_app.html` to explore, `brief.html` to read,
 `facts.json` for the 236 sourced facts).
 
 > **GO SOUS CONDITIONS** pour transférer environ 30 % du sourcing vers le Viêt Nam, sous forme de pilote
@@ -107,6 +107,15 @@ move about 30 % of its sourcing to Vietnam?* Full output in
 In the HTML, each fact id is a link to its source, coloured by confidence (green high, amber medium,
 red low). Annex A shows the scored criteria, annex B the 24 questions research could not answer,
 annex C the contradictions between sources, annex D the reviewer's open notes.
+
+`brief_app.html` is the same study as an interactive page, one self-contained file with no server:
+- **Decision**: change any criterion's score or weight and the verdict is recomputed with the same rule
+  as the code, so a partner can test "what if supplier capacity is only 2/5?" (answer: NO-GO, it is a
+  dealbreaker). Each criterion shows how solid its evidence is (high / medium / low facts).
+- **Facts**: all facts, searchable and filterable by section, confidence and verification status.
+- **Gaps**: unanswered questions and contradictions between sources.
+- **Full study**: the brief, where every citation opens the fact with its quote, source and the reasons
+  for its confidence level.
 
 What the checks caught on this run, before any human read it:
 - 5 quotes that were not on their cited page. Two of them hid wrong figures: a setup time of "3–4

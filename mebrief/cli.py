@@ -5,6 +5,7 @@ import argparse
 import csv
 import sys
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -218,6 +219,8 @@ def cmd_render(a) -> None:
     facts = read_json(run.facts)
     research = run.load_research()
     finished = now()
+    if run.metrics.exists():  # re-rendering is not more work on the brief: keep the first end time
+        finished = datetime.fromisoformat(read_json(run.metrics)["finished_at"])
 
     draft = run.draft.read_text()
     cited = set(verify.cited_ids(draft))
@@ -260,15 +263,18 @@ def cmd_render(a) -> None:
     label = render.display_label(decision["recommendation"], req.lang)
     run.brief_html.write_text(render.build_html(md_text, facts, f"{req.sector} — {req.country}", label))
     write_json(run.metrics, metrics)
+    (run.root / "brief_app.html").write_text(render.build_app(ctx, md_text, metrics, label))
 
     METRICS_CSV.parent.mkdir(exist_ok=True)
-    new = not METRICS_CSV.exists()
-    with METRICS_CSV.open("a", newline="") as fh:
+    rows = []
+    if METRICS_CSV.exists():
+        with METRICS_CSV.open(newline="") as fh:
+            rows = [r for r in csv.DictReader(fh) if r["run_id"] != metrics["run_id"]]
+    with METRICS_CSV.open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(metrics))
-        if new:
-            writer.writeheader()
-        writer.writerow(metrics)
-    print(f"Wrote {run.brief_md} and {run.brief_html}")
+        writer.writeheader()
+        writer.writerows(rows + [metrics])
+    print(f"Wrote {run.brief_md}, {run.brief_html} and {run.root / 'brief_app.html'}")
     print(f"Draft in {metrics['duration_min']} min, {metrics['sources_cited']} sources cited "
           f"({metrics['sources_total']} consulted), {metrics['searches']} searches, "
           f"{metrics['share_high_cited']:.0%} of cited facts high confidence -> {decision['recommendation']}")
