@@ -1,0 +1,30 @@
+[project]
+name = "mebrief"
+version = "0.1.0"
+description = "Sourced first-draft market entry briefs (Vietnam / Southeast Asia)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "markdown>=3.5",
+    "httpx>=0.27",
+    "pypdf>=4.0",
+]
+
+[project.scripts]
+mebrief = "mebrief.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mebrief"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

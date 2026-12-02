@@ -1,0 +1,17 @@
+name: Thailand
+name_fr: Thaïlande
+currency: THB
+languages: [th, en]
+regions:
+  - Bangkok and Eastern Economic Corridor (Chonburi, Rayong, Chachoengsao)
+  - North (Chiang Mai)
+  - South
+trade_agreements: [EU–Thailand FTA (under negotiation – check status), RCEP, ASEAN (ATIGA), ACFTA]
+search_hints:
+  - Foreign ownership rules sit mainly in the Foreign Business Act (1999) and BOI promotion rules.
+preferred_sources:
+  primary_stat: [nso.go.th, customs.go.th]
+  official: [boi.go.th, dbd.go.th, trade.ec.europa.eu, policy.trade.ec.europa.eu, tresor.economie.gouv.fr]
+  intl_org: [worldbank.org, imf.org, wto.org, unctad.org, oecd.org, adb.org, ilo.org]
+  industry_body: [eabc-thailand.org, francothaicc.com]
+  consultancy: [aseanbriefing.com]

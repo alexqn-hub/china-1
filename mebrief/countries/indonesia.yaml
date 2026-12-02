@@ -1,0 +1,17 @@
+name: Indonesia
+name_fr: Indonésie
+currency: IDR
+languages: [id, en]
+regions:
+  - Java (Jakarta, West Java, Central Java, East Java)
+  - Batam / Riau Islands
+  - Sumatra
+trade_agreements: [EU–Indonesia CEPA (check entry into force), RCEP, ASEAN (ATIGA), ACFTA]
+search_hints:
+  - Foreign ownership limits follow the Positive Investment List (Presidential Regulation 10/2021 and amendments).
+preferred_sources:
+  primary_stat: [bps.go.id]
+  official: [bkpm.go.id, oss.go.id, kemendag.go.id, trade.ec.europa.eu, policy.trade.ec.europa.eu, tresor.economie.gouv.fr]
+  intl_org: [worldbank.org, imf.org, wto.org, unctad.org, oecd.org, adb.org, ilo.org]
+  industry_body: [eurocham.id, ifcci.com]
+  consultancy: [aseanbriefing.com]

@@ -1,0 +1,23 @@
+# Pointers for research, not facts. Every figure in a brief must come from a cited source.
+name: Vietnam
+name_fr: Viêt Nam
+currency: VND
+languages: [vi, en]
+regions:
+  - North (Hanoi, Hai Phong, Bac Ninh, Bac Giang)
+  - South (Ho Chi Minh City, Binh Duong, Dong Nai, Long An)
+  - Centre (Da Nang, Quang Nam)
+trade_agreements: [EVFTA (EU–Vietnam FTA), CPTPP, RCEP, ASEAN (ATIGA), ACFTA (ASEAN–China)]
+search_hints:
+  - Search in English first, then Vietnamese for statistics and legal texts.
+  - Legal texts are usually cited as Law No. xx/yyyy/QH15 or Decree No. xx/yyyy/ND-CP.
+  - The statistics office publishes a yearly Statistical Yearbook and monthly socio-economic reports.
+  - Administrative mergers in 2025 changed ministries and provinces; check that sources reflect current structures.
+preferred_sources:
+  primary_stat: [gso.gov.vn, nso.gov.vn, customs.gov.vn]
+  official: [chinhphu.vn, vanban.chinhphu.vn, mof.gov.vn, mpi.gov.vn, moit.gov.vn, molisa.gov.vn,
+             trade.ec.europa.eu, policy.trade.ec.europa.eu, eur-lex.europa.eu, tresor.economie.gouv.fr,
+             businessfrance.fr, ustr.gov]
+  intl_org: [worldbank.org, imf.org, wto.org, unctad.org, oecd.org, adb.org, ilo.org, un.org, intracen.org]
+  industry_body: [eurochamvn.org, ccifv.org, amchamvietnam.com, vietnamwood.vn, hawa.vn, vcci.com.vn]
+  consultancy: [vietnam-briefing.com, savills.com.vn, cbre.vn, jll.com.vn, knightfrank.com.vn]
