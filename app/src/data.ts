@@ -50,6 +50,7 @@ export interface Study {
   contradictions: { metric: string; period: string | null; kind: string; fact_ids: string[]; values: string[] }[]
   metrics: { share_quotes_verified?: number }
   sections: Record<string, string>
+  geo: { center: [number, number]; hubs: { region: string; cities: { name: string; lat: number; lon: number }[] }[] } | null
   briefHtml: string
 }
 

@@ -110,7 +110,7 @@ annex C the contradictions between sources, annex D the reviewer's open notes.
 
 `brief_app.html` is the same study as an interactive page, one self-contained file with no server (React and
 shadcn/ui compiled into a single HTML file, source in [app/](app)):
-- **Decision**: the verdict with a live meter, the three conditions to clear first, a chart of the criteria, and
+- **Decision**: the verdict with a live meter, the three conditions to clear first, a chart of the criteria, a globe of the country's industrial hubs (coordinates in `mebrief/countries/*.yaml`, under `geo`), and
   a simulator: change any criterion's score or weight and the verdict is recomputed with the same rule
   as the code, so a partner can test "what if supplier capacity is only 2/5?" (answer: NO-GO, it is a
   dealbreaker). Each criterion shows how solid its evidence is (high / medium / low facts).

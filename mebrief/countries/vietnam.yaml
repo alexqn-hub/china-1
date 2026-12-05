@@ -21,3 +21,16 @@ preferred_sources:
   intl_org: [worldbank.org, imf.org, wto.org, unctad.org, oecd.org, adb.org, ilo.org, un.org, intracen.org]
   industry_body: [eurochamvn.org, ccifv.org, amchamvietnam.com, vietnamwood.vn, hawa.vn, vcci.com.vn]
   consultancy: [vietnam-briefing.com, savills.com.vn, cbre.vn, jll.com.vn, knightfrank.com.vn]
+# Map only: approximate city coordinates for the globe in the interactive page.
+geo:
+  center: [16.0, 106.5]
+  hubs:
+    - region: North
+      region_fr: Nord
+      cities: [[Hanoi, 21.03, 105.85], [Hai Phong, 20.86, 106.68], [Bac Ninh, 21.19, 106.08], [Bac Giang, 21.27, 106.19]]
+    - region: Centre
+      region_fr: Centre
+      cities: [[Da Nang, 16.05, 108.20], [Quang Nam, 15.57, 108.47]]
+    - region: South
+      region_fr: Sud
+      cities: [[Ho Chi Minh City, 10.78, 106.70], [Binh Duong, 10.98, 106.65], [Dong Nai, 10.95, 106.82], [Long An, 10.54, 106.41]]

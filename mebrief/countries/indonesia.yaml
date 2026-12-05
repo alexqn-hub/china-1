@@ -15,3 +15,16 @@ preferred_sources:
   intl_org: [worldbank.org, imf.org, wto.org, unctad.org, oecd.org, adb.org, ilo.org]
   industry_body: [eurocham.id, ifcci.com]
   consultancy: [aseanbriefing.com]
+# Map only: approximate city coordinates for the globe in the interactive page.
+geo:
+  center: [-4.0, 109.0]
+  hubs:
+    - region: Java
+      region_fr: Java
+      cities: [[Jakarta, -6.21, 106.85], [West Java, -6.92, 107.61], [Central Java, -6.97, 110.42], [East Java, -7.25, 112.75]]
+    - region: Batam / Riau Islands
+      region_fr: Batam / îles Riau
+      cities: [[Batam, 1.05, 104.03]]
+    - region: Sumatra
+      region_fr: Sumatra
+      cities: [[Medan, 3.59, 98.67]]

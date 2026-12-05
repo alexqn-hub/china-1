@@ -5,6 +5,7 @@ import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { Criterion } from './data'
 import { decide, recKey } from './decide'
+import { Globe } from './Globe'
 import { FactId, fmt, pct, useStudy } from './study'
 
 const SCORES = ['1', '2', '3', '4', '5', 'na']
@@ -87,6 +88,7 @@ export function Decision({ goTo }: { goTo: (view: 'gaps') => void }) {
           <p className="legend">{t.chartLegend}</p>
         </section>
 
+        <div className="stack">
         <section className="card" aria-labelledby="ev-h">
           <h2 id="ev-h" className="card-title">{t.evidenceTitle}</h2>
           <dl className="stats">
@@ -97,6 +99,8 @@ export function Decision({ goTo }: { goTo: (view: 'gaps') => void }) {
             <dt>{t.contraCount}</dt><dd><button type="button" onClick={() => goTo('gaps')}>{study.contradictions.length}</button></dd>
           </dl>
         </section>
+        {study.geo && <Globe />}
+        </div>
       </div>
 
       <section aria-labelledby="sim-h">

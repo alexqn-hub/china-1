@@ -23,6 +23,7 @@ contradictions as JSON).
 | `src/Palette.tsx` | command palette (⌘K / Ctrl+K): views, criteria and every fact |
 | `src/decide.ts` | the GO / NO-GO rule, mirrored from `mebrief/decision.py` |
 | `src/Decision.tsx` | verdict and meter, conditions to clear, criteria chart, simulator to re-score and re-weight |
+| `src/Globe.tsx` | dotted WebGL globe ([cobe](https://github.com/shuding/cobe)) centred on the study country, coloured from the tokens; regions in the list focus their hubs |
 | `src/Facts.tsx` | fact table with search and filters, kept in the URL (`#facts?conf=low`) |
 | `src/Gaps.tsx` | unanswered questions and contradictions |
 | `src/study.tsx` | fact ids and the fact sheet (quote, source, confidence and why) |

@@ -203,6 +203,15 @@ APP_KEYS = ("id", "section", "claim", "value", "value_max", "unit", "period", "s
             "publisher", "source_date", "source_type", "confidence", "confidence_reasons", "quote", "notes")
 
 
+def _geo(geo: dict | None, lang: str) -> dict | None:
+    if not geo:
+        return None
+    return {"center": geo["center"], "hubs": [
+        {"region": h.get("region_fr", h["region"]) if lang == "fr" else h["region"],
+         "cities": [{"name": n, "lat": lat, "lon": lon} for n, lat, lon in h["cities"]]}
+        for h in geo["hubs"]]}
+
+
 def build_app(ctx: dict, markdown_text: str, metrics: dict, label: str) -> str:
     """Interactive single-file page: decision simulator, fact explorer, gaps, full brief."""
     from importlib.resources import files
@@ -224,6 +233,7 @@ def build_app(ctx: dict, markdown_text: str, metrics: dict, label: str) -> str:
                   for f in ctx["facts"]],
         "gaps": ctx["gaps"], "contradictions": ctx["contradictions"], "metrics": metrics,
         "sections": {code: s.title(lang) for code, s in BY_CODE.items()},
+        "geo": _geo(ctx["country"].get("geo"), lang),
     }
     if lang == "fr":
         names = {c["id"]: c.get("name_fr", c["name"]) for c in load_rubric(req["intent"])["criteria"]}

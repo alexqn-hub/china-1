@@ -83,6 +83,7 @@ def test_full_offline_run(run_dir, capsys):
     data = json.loads(raw)
     assert "__DATA__" not in app and "</" not in raw
     assert {f["id"] for f in data["facts"]} >= {"CAP-01", "OPX-02"}
+    assert {h["region"] for h in data["geo"]["hubs"]} >= {"North", "South"}
 
 
 def test_check_rejects_wrong_recommendation(run_dir):
