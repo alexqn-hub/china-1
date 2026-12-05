@@ -204,11 +204,26 @@ APP_KEYS = ("id", "section", "claim", "value", "value_max", "unit", "period", "s
             "publisher", "source_date", "source_type", "confidence", "confidence_reasons", "quote", "notes")
 
 
-def _criterion_names(intent: str, lang: str) -> dict:
+def _rubric(intent: str) -> dict:
     from mebrief.run import load_rubric
 
+    return {c["id"]: c for c in load_rubric(intent)["criteria"]}
+
+
+def _criterion_names(intent: str, lang: str) -> dict:
     key = "name_fr" if lang == "fr" else "name"
-    return {c["id"]: c.get(key, c["name"]) for c in load_rubric(intent)["criteria"]}
+    return {cid: c.get(key, c["name"]) for cid, c in _rubric(intent).items()}
+
+
+def _answer(markdown_text: str) -> str | None:
+    """The synthesis' opening clause after the verdict, e.g. "pour transférer environ 30 % du sourcing ..."."""
+    m = re.search(r"^## 1\.[^\n]*\n+(.+)", markdown_text, re.M)
+    if not m:
+        return None
+    line = CITATION.sub("", m.group(1))
+    line = re.sub(r"^\*\*[^*]+\*\*\s*", "", line).split(" : ")[0].split(": ")[0].strip()
+    line = re.split(r"(?<=[a-zà-ÿ0-9)])\.\s", line)[0].rstrip(" .;")
+    return line + "." if len(line) > 20 else None
 
 
 def _geo(geo: dict | None, lang: str) -> dict | None:
@@ -242,8 +257,10 @@ def build_app(ctx: dict, markdown_text: str, metrics: dict, label: str) -> str:
         "sections": {code: s.title(lang) for code, s in BY_CODE.items()},
         "geo": _geo(ctx["country"].get("geo"), lang),
     }
-    names = _criterion_names(req["intent"], lang)
-    data["decision"]["criteria"] = [c | {"name": names.get(c["id"], c["name"])} for c in data["decision"]["criteria"]]
+    names, rubric = _criterion_names(req["intent"], lang), _rubric(req["intent"])
+    data["decision"]["criteria"] = [c | {"name": names.get(c["id"], c["name"]), "sections": rubric.get(c["id"], {}).get("sections", [])}
+                                    for c in data["decision"]["criteria"]]
+    data["answer"] = _answer(markdown_text)
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     template = files("mebrief").joinpath("templates/app.html").read_text()
     description = ("Étude d’implantation interactive : verdict, critères, faits sourcés et lacunes." if lang == "fr"

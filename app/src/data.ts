@@ -31,6 +31,7 @@ export interface Criterion {
   rationale: string
   fact_ids: string[]
   condition: string | null
+  sections?: string[]
 }
 
 export interface Study {
@@ -51,6 +52,7 @@ export interface Study {
   metrics: { share_quotes_verified?: number }
   sections: Record<string, string>
   geo: { center: [number, number]; hubs: { region: string; cities: { name: string; lat: number; lon: number }[] }[] } | null
+  answer: string | null
   briefHtml: string
 }
 

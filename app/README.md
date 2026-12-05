@@ -22,7 +22,9 @@ contradictions as JSON).
 |---|---|
 | `src/Palette.tsx` | command palette (⌘K / Ctrl+K): views, criteria and every fact |
 | `src/decide.ts` | the GO / NO-GO rule, mirrored from `mebrief/decision.py` |
-| `src/Decision.tsx` | verdict and meter, conditions to clear, criteria chart, simulator to re-score and re-weight |
+| `src/Decision.tsx` | the summary: answer, score and evidence strength, conditions, what flips it, criteria dot plot, globe |
+| `src/CriterionSheet.tsx`, `src/ScenarioBar.tsx` | one criterion's assessment, facts and controls; the scenario in progress, kept in the URL |
+| `src/Brief.tsx` | the full study, with a preview of each citation's fact |
 | `src/sensitivity.ts`, `src/Flip.tsx` | verdict at each score of each criterion, and the shortest path of score changes to GO or NO-GO |
 | `src/EvidenceFlow.tsx` | ribbons from source types to criteria, one per cited fact, coloured by confidence |
 | `src/Deck.tsx` | presentation mode: the study as slides |
@@ -32,6 +34,7 @@ contradictions as JSON).
 | `src/study.tsx` | fact ids and the fact sheet (quote, source, confidence and why) |
 | `src/index.css` | page styles on the design tokens in `tokens.css` |
 
-The design is dark, in the register of Linear and Vercel (Geist and Geist Mono, one blue accent, green / amber /
-red kept for confidence and verdict). It follows the [Hallmark](../.claude/skills/hallmark) rules for app screens
+The design is editorial, in the register of the FT and Stripe Press: warm paper, Newsreader for display and
+Instrument Sans for text, an ink-blue accent, and three muted verdict colours that are the only other hues;
+confidence is drawn as dots, not colour. Light by default, with a dark theme kept in `localStorage`. It follows the [Hallmark](../.claude/skills/hallmark) rules for app screens
 and was checked with its linter.

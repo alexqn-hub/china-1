@@ -56,8 +56,8 @@ export function EvidenceFlow() {
   const pickName = pick ? (pick.side === 'type' ? t.stype[pick.id] : crits.find((c) => c.id === pick.id)?.name) : ''
 
   return (
-    <section className="card" aria-labelledby="flow-h">
-      <h2 id="flow-h" className="card-title">{t.flowTitle}</h2>
+    <section className="sect flow-block" aria-labelledby="flow-h">
+      <h2 id="flow-h" className="block-title">{t.flowTitle}</h2>
       <div className="flow-wrap">
         <svg className="flow" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t.flowLabel(n)}>
           <g aria-hidden>

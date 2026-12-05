@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
   --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
@@ -8,20 +8,34 @@
   
   --container: 1280px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(14.5% 0.008 268); --color-paper-2: oklch(18% 0.009 268); --color-paper-3: oklch(22.5% 0.011 268);
-  --color-ink: oklch(96.5% 0.004 268); --color-ink-2: oklch(82% 0.008 268); --color-muted: oklch(66% 0.012 268);
-  --color-rule: oklch(25.5% 0.010 268); --color-rule-2: oklch(33% 0.012 268);
-  --color-accent: oklch(72% 0.15 254); --color-accent-deep: oklch(80% 0.12 254); --color-accent-edge: oklch(58% 0.16 256);
-  --color-accent-wash: oklch(72% 0.15 254 / 0.14); --color-accent-ink: oklch(14.5% 0.02 268); --color-focus: oklch(80% 0.13 254);
-  --color-glow: oklch(72% 0.15 254 / 0.10);
-  --color-key-face: oklch(20% 0.010 268);
-  --color-success: oklch(77% 0.15 155); --color-error: oklch(71% 0.17 25);
-  --font-display: "Geist", system-ui, sans-serif; --font-body: "Geist", system-ui, sans-serif;
-  --font-outlier: "Geist Mono", ui-monospace, monospace;
-  --radius-card: 12px; --radius-input: 8px; --radius-pill: 999px;
+  --color-paper: oklch(98.2% 0.007 85); --color-paper-2: oklch(96.2% 0.010 85); --color-paper-3: oklch(93.2% 0.012 85);
+  --color-ink: oklch(21% 0.012 60); --color-ink-2: oklch(37% 0.012 60); --color-muted: oklch(50% 0.012 60);
+  --color-rule: oklch(90.5% 0.010 80); --color-rule-2: oklch(83% 0.012 80);
+  --color-accent: oklch(42% 0.10 255); --color-accent-deep: oklch(38% 0.10 255); --color-accent-edge: oklch(55% 0.10 255);
+  --color-accent-wash: oklch(42% 0.10 255 / 0.08); --color-accent-ink: oklch(98.2% 0.007 85); --color-focus: oklch(50% 0.13 255);
+  --color-go: oklch(47% 0.10 152); --color-cond: oklch(56% 0.12 68); --color-nogo: oklch(50% 0.15 30);
+  --color-success: var(--color-go); --color-warn: var(--color-cond); --color-error: var(--color-nogo);
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif; --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-outlier: "Instrument Sans", system-ui, sans-serif;
+  --radius-card: 10px; --radius-input: 6px; --radius-pill: 999px;
   --rule-hair: 1px;
-  --shadow-card: 0 1px 0 0 oklch(100% 0 0 / 0.04) inset, 0 8px 24px -12px oklch(0% 0 0 / 0.5);
-  --shadow-key: 0 1px 0 0 oklch(100% 0 0 / 0.06) inset;
-  --shadow-key-press: inset 0 1px 2px oklch(0% 0 0 / 0.4);
-  --tracking-display: -0.03em; --display-weight: 600;
+  --shadow-card: 0 1px 2px oklch(21% 0.012 60 / 0.06);
+  --shadow-key: 0 1px 0 oklch(21% 0.012 60 / 0.04);
+  --shadow-key-press: inset 0 1px 2px oklch(21% 0.012 60 / 0.12);
+  --shadow-pop: 0 24px 48px -16px oklch(21% 0.012 60 / 0.22), 0 0 0 1px oklch(21% 0.012 60 / 0.06);
+  --shadow-sheet: -24px 0 48px -24px oklch(21% 0.012 60 / 0.25);
+  --tracking-display: -0.018em; --display-weight: 450;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(16.5% 0.006 70); --color-paper-2: oklch(19.5% 0.007 70); --color-paper-3: oklch(23.5% 0.008 70);
+  --color-ink: oklch(94% 0.010 85); --color-ink-2: oklch(80% 0.010 85); --color-muted: oklch(65% 0.010 80);
+  --color-rule: oklch(26% 0.008 70); --color-rule-2: oklch(34% 0.010 70);
+  --color-accent: oklch(78% 0.08 255); --color-accent-deep: oklch(84% 0.07 255); --color-accent-edge: oklch(62% 0.09 255);
+  --color-accent-wash: oklch(78% 0.08 255 / 0.12); --color-accent-ink: oklch(16.5% 0.006 70); --color-focus: oklch(80% 0.10 255);
+  --color-go: oklch(76% 0.11 152); --color-cond: oklch(80% 0.11 75); --color-nogo: oklch(72% 0.13 30);
+  --shadow-card: none; --shadow-key: none; --shadow-key-press: inset 0 1px 2px oklch(0% 0 0 / 0.4);
+  --shadow-pop: 0 24px 48px -16px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --shadow-sheet: -24px 0 48px -24px oklch(0% 0 0 / 0.7);
 }

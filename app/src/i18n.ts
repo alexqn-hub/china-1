@@ -1,6 +1,20 @@
 import type { Recommendation } from './data'
 
 const fr = {
+  themeDark: 'Passer en thème sombre', themeLight: 'Passer en thème clair',
+  strength: 'Solidité des preuves', levels: { strong: 'solide', fair: 'correcte', weak: 'à consolider' } as Record<string, string>,
+  strengthText: (h: number, m: number, l: number) => `Parmi les faits cités par les critères : ${h} de confiance élevée, ${m} moyenne, ${l} faible.`,
+  scoreLabel: 'Note pondérée', outOf: 'sur 5', condTitle: 'Les conditions pour y aller', flipShow: 'Verdict note par note',
+  critTitle: (n: number) => `Les ${n} critères`, critHint: 'Cliquez un critère pour lire son appréciation, voir ses faits et tester une autre note.',
+  weightShort: 'poids', changedFrom: 'étude', panelVerdict: 'Verdict avec ces réglages', assessment: 'Appréciation',
+  dealbreakerNote: 'Critère éliminatoire : une note de 2 ou moins donne un NO-GO, quelle que soit la note globale.',
+  factsTitle: (n: number) => `Faits cités (${n})`, gapsTitle: (n: number) => `Questions ouvertes liées (${n})`, scoreField: 'Note',
+  scenario: 'Scénario', vsBrief: 'Étude', copyLink: 'Copier le lien', copied: 'Lien copié',
+  changes: (n: number) => `${n} changement${n > 1 ? 's' : ''}`,
+  evIntro: (n: number, s: number) => `${n} faits sourcés, issus de ${s} sources. Chaque fait garde sa citation et sa source.`,
+  gapsIntro: (g: number, c: number) => `${g} questions sont restées sans réponse et ${c} contradictions opposent des sources. Ce sont les points à faire valider par le client, les fournisseurs ou un expert local.`,
+  affects: 'Pèse sur', seeFact: 'Voir le fait',
+
   flipTitle: 'Ce qui fait basculer la décision', toGo: 'Pour passer en GO', toNoGo: 'Pour tomber en NO-GO', to: 'passe à',
   pathHere: 'C’est le verdict actuel.', pathNone: 'Impossible en changeant les notes seules.',
   pathSum: (points: number, n: number) => `${n} critère${n > 1 ? 's' : ''} à changer, ${points} point${points > 1 ? 's' : ''} au total.`,
@@ -12,7 +26,7 @@ const fr = {
   sVerdict: 'Recommandation', sScore: (s: string, g: string) => `Note pondérée de ${s} sur 5, pour un seuil GO à ${g}.`,
   sKey: 'Faits clés', sUnknown: 'Ce qu’on ne sait pas encore', sNext: 'Prochaines étapes',
   sGaps: (g: number, c: number) => `${g} questions restent sans réponse et ${c} contradictions entre sources sont à trancher.`,
-  views: { decision: 'Décision', facts: 'Faits', gaps: 'Lacunes', brief: 'Étude complète' },
+  views: { decision: 'Synthèse', facts: 'Preuves', gaps: 'Questions ouvertes', brief: 'Étude complète' },
   company: 'Entreprise', question: 'Question', colon: '\u00a0: ',
   intent: { PRODUCE: 'Produire', SELL: 'Vendre', BOTH: 'Produire et vendre' } as Record<string, string>,
   inCountry: (c: string) => (/e$/.test(c) ? `en ${c}` : `au ${c}`),
@@ -48,6 +62,20 @@ const fr = {
 }
 
 const en: typeof fr = {
+  themeDark: 'Switch to dark theme', themeLight: 'Switch to light theme',
+  strength: 'Strength of evidence', levels: { strong: 'strong', fair: 'fair', weak: 'to firm up' },
+  strengthText: (h: number, m: number, l: number) => `Among the facts the criteria cite: ${h} high confidence, ${m} medium, ${l} low.`,
+  scoreLabel: 'Weighted score', outOf: 'out of 5', condTitle: 'The conditions to go ahead', flipShow: 'Verdict score by score',
+  critTitle: (n: number) => `The ${n} criteria`, critHint: 'Click a criterion to read its assessment, see its facts and try another score.',
+  weightShort: 'weight', changedFrom: 'brief', panelVerdict: 'Verdict with these settings', assessment: 'Assessment',
+  dealbreakerNote: 'Dealbreaker: a score of 2 or less gives NO-GO whatever the overall score.',
+  factsTitle: (n: number) => `Cited facts (${n})`, gapsTitle: (n: number) => `Related open questions (${n})`, scoreField: 'Score',
+  scenario: 'Scenario', vsBrief: 'Brief', copyLink: 'Copy link', copied: 'Link copied',
+  changes: (n: number) => `${n} change${n > 1 ? 's' : ''}`,
+  evIntro: (n: number, s: number) => `${n} sourced facts from ${s} sources. Each fact keeps its quote and its source.`,
+  gapsIntro: (g: number, c: number) => `${g} questions are still unanswered and ${c} contradictions set sources against each other. These are the points to check with the client, suppliers or a local expert.`,
+  affects: 'Bears on', seeFact: 'See the fact',
+
   flipTitle: 'What flips the decision', toGo: 'To reach GO', toNoGo: 'To fall to NO-GO', to: 'moves to',
   pathHere: 'This is the current verdict.', pathNone: 'Not possible by changing scores alone.',
   pathSum: (points: number, n: number) => `${n} criteri${n > 1 ? 'a' : 'on'} to change, ${points} point${points > 1 ? 's' : ''} in all.`,
@@ -59,7 +87,7 @@ const en: typeof fr = {
   sVerdict: 'Recommendation', sScore: (s: string, g: string) => `Weighted score of ${s} out of 5, against a GO threshold of ${g}.`,
   sKey: 'Key facts', sUnknown: 'What we do not know yet', sNext: 'Next steps',
   sGaps: (g: number, c: number) => `${g} questions are still unanswered and ${c} contradictions between sources need settling.`,
-  views: { decision: 'Decision', facts: 'Facts', gaps: 'Gaps', brief: 'Full brief' },
+  views: { decision: 'Summary', facts: 'Evidence', gaps: 'Open questions', brief: 'Full brief' },
   company: 'Company', question: 'Question', colon: ': ',
   intent: { PRODUCE: 'Produce', SELL: 'Sell', BOTH: 'Produce and sell' },
   inCountry: (c: string) => `in ${c}`,

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>__TITLE__</title>
     <meta name="description" content="__DESCRIPTION__" />
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('mebrief-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
   </head>
   <body>
     <div id="root"></div>

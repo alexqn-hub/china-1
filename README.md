@@ -110,18 +110,21 @@ annex C the contradictions between sources, annex D the reviewer's open notes.
 
 `brief_app.html` is the same study as an interactive page, one self-contained file with no server (React and
 shadcn/ui compiled into a single HTML file, source in [app/](app)):
-- **Decision**: the verdict with a live meter, the three conditions to clear first, and **what flips the
-  decision**: the fewest score changes that would reach GO or fall to NO-GO, and a map of the verdict at every
-  score of every criterion. Then a chart of the criteria, a globe of the country's industrial hubs
-  (coordinates in `mebrief/countries/*.yaml`, under `geo`), a flow from source types to criteria coloured by
-  confidence (where the evidence comes from), and a simulator: change any criterion's score or weight and the verdict is recomputed with the same rule
-  as the code, so a partner can test "what if supplier capacity is only 2/5?" (answer: NO-GO, it is a
-  dealbreaker). Each criterion shows how solid its evidence is (high / medium / low facts).
-- **Facts**: all facts, searchable and filterable by section, confidence and verification status.
-- **Gaps**: unanswered questions and contradictions between sources.
-- **Full study**: the brief, where every citation opens the fact with its quote, source and the reasons
-  for its confidence level.
-- **⌘K**: a command palette to jump to any view, criterion or fact.
+- **Summary**: the answer first, the verdict set large with the sentence that answers the client's question,
+  the weighted score on its scale and the strength of the evidence. Then the conditions to go ahead, **what
+  flips the decision** (the fewest score changes that reach GO or fall to NO-GO, and the verdict at every
+  score of every criterion), the criteria as a dot plot, and a globe of the country's industrial hubs
+  (coordinates in `mebrief/countries/*.yaml`, under `geo`).
+- **Criterion panel**: click any criterion to read its assessment, condition, cited facts and related open
+  questions, and to try another score or weight. The verdict is recomputed with the same rule as the code,
+  so a partner can test "what if supplier capacity is only 2/5?" (answer: NO-GO, it is a dealbreaker).
+  A scenario bar lists the changes, compares the verdict with the brief and copies a link that reopens it.
+- **Evidence**: where the evidence comes from (source types to criteria, one ribbon per cited fact, shaded by
+  confidence), then every fact, searchable and filterable by section, confidence and verification status.
+- **Open questions**: unanswered questions, with the criteria they bear on, and contradictions between sources.
+- **Full study**: the brief; a citation previews its fact on hover and opens it with its quote, source and
+  the reasons for its confidence level.
+- **⌘K**: a command palette to jump to any view, criterion or fact. Light theme by default, dark on request.
 - **Present**: the study as an 8-slide client deck (verdict, conditions, criteria, what flips it, key facts,
   open questions, next steps), arrows to move.
 
@@ -160,8 +163,8 @@ B2B SaaS SELL) are next.
   list of about 20 primary-source domains.
 - **Scores are judgement, the rule is not.** The model's criterion scores cite facts but remain
   judgement calls; the rubric and thresholds are explicit so they can be challenged and changed.
-- **Mixed languages.** In a French brief, the decision annex (criterion names and rationales) is still
-  in English.
+- **Mixed languages.** In a French brief, the facts and open questions keep the language of the research
+  (English): their quotes are checked against the source page, so they are not translated.
 - **No cost figure in Claude Code mode.** The run uses a subscription, so the metrics log duration,
   searches and source quality but not euros per brief. The API engine will add that.
 - **Run-to-run variation.** Two runs on the same question can find different sources. Facts are saved

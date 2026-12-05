@@ -28,18 +28,21 @@ export function Globe() {
 
   useEffect(() => {
     const el = canvas.current!
+    const dark = document.documentElement.dataset.theme === 'dark'
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const dpr = Math.min(devicePixelRatio, 2)
     const accent = tokenRGB('--color-accent')
-    const dim = tokenRGB('--color-muted')
+    const dim = tokenRGB('--color-rule-2')
     let size = el.offsetWidth
     let phi = toAngles(...geo.center)[0], theta = toAngles(...geo.center)[1]
     let drag = 0, dragFrom: number | null = null, visible = true, frame = 0
 
     const globe = createGlobe(el, {
       devicePixelRatio: dpr, width: size * dpr, height: size * dpr, phi, theta,
-      dark: 1, diffuse: 2.2, mapSamples: 24000, mapBrightness: 9, mapBaseBrightness: 0.04,
-      baseColor: tokenRGB('--color-paper-3'), markerColor: accent, glowColor: tokenRGB('--color-paper-2'),
+      ...(dark
+        ? { dark: 1, diffuse: 2.2, mapBrightness: 9, mapBaseBrightness: 0.04, baseColor: tokenRGB('--color-paper-3'), glowColor: tokenRGB('--color-paper-2') }
+        : { dark: 0, diffuse: 1.6, mapBrightness: 2, mapBaseBrightness: 0, baseColor: tokenRGB('--color-paper'), glowColor: tokenRGB('--color-paper-3') }),
+      mapSamples: 24000, markerColor: accent,
       scale: 1.45, markerElevation: 0.01, markers: [],
     })
 
@@ -85,11 +88,11 @@ export function Globe() {
   useEffect(() => { canvas.current?.dispatchEvent(new Event('globe:focus')) }, [active, pinned])
 
   return (
-    <section className="card" aria-labelledby="hubs-h">
-      <h2 id="hubs-h" className="card-title">{t.hubsTitle}</h2>
+    <div className="globe-block">
       <div className="globe">
         <canvas ref={canvas} role="img" aria-label={t.globeLabel(study.request.country, cities)} />
       </div>
+      <div>
       <ul className="hubs">
         {geo.hubs.map((h, i) => (
           <li key={h.region}>
@@ -102,6 +105,7 @@ export function Globe() {
         ))}
       </ul>
       <p className="legend">{t.hubsNote}</p>
-    </section>
+      </div>
+    </div>
   )
 }

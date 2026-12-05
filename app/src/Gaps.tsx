@@ -3,15 +3,17 @@ import { FactId, useStudy } from './study'
 
 export function Gaps() {
   const { study, t } = useStudy()
+  const affects = (sec: string) => study.decision.criteria.filter((c) => c.sections?.includes(sec)).map((c) => c.name).join(', ')
   const bySection: Record<string, Study['gaps']> = {}
   for (const g of study.gaps) (bySection[g.section] ??= []).push(g)
   return (
     <div className="gaps">
+      <p className="view-intro">{t.gapsIntro(study.gaps.length, study.contradictions.length)}</p>
       <section aria-labelledby="gaps-h">
-        <h2 id="gaps-h">{t.notfound}</h2>
+        <h2 id="gaps-h" className="block-title">{t.notfound}</h2>
         {Object.entries(bySection).map(([s, gaps]) => (
           <div key={s}>
-            <h3>{s}, {study.sections[s] ?? ''}</h3>
+            <h3>{study.sections[s] ?? s}{affects(s) && <span className="gap-aff">{t.affects} {affects(s)}</span>}</h3>
             {gaps.map((g) => (
               <div className="gap" key={g.question_id}>
                 <p>{g.question}</p>
@@ -25,7 +27,7 @@ export function Gaps() {
         ))}
       </section>
       <section aria-labelledby="contra-h">
-        <h2 id="contra-h">{t.contradictions}</h2>
+        <h2 id="contra-h" className="block-title">{t.contradictions}</h2>
         {study.contradictions.length === 0 ? <p className="gap">{t.noContradiction}</p> : study.contradictions.map((c, i) => (
           <div className="gap" key={i}>
             <p>{c.metric.replaceAll('_', ' ')}{c.period ? `, ${c.period}` : ''}</p>
