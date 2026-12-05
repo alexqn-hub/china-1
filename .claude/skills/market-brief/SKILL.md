@@ -84,6 +84,7 @@ Read `mebrief/rubrics/<intent>.yaml` and `RUN_DIR/facts.json`. Write `RUN_DIR/de
 - Score every criterion from the facts only (1 unfavourable … 5 favourable). Weigh low-confidence facts less.
 - `score: null` when the facts cannot support a score; say why in the rationale.
 - `condition`: what must be true for the move to work on this criterion (concrete, checkable).
+- Write `rationale` and `condition` in the study's language (`lang` in `request.json`): the interactive page shows them as is.
 - Take the company profile and business question into account (e.g. moving 30 % of sourcing, not 100 %).
 
 Run `uv run mebrief decide RUN_DIR`. The recommendation it prints is final: do not argue with it in the

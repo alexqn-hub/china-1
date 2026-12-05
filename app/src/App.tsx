@@ -6,7 +6,8 @@ import { FactSheet, StudyContext } from './study'
 import { Gaps } from './Gaps'
 import { strings } from './i18n'
 import { Palette } from './Palette'
-import { Search } from 'lucide-react'
+import { Presentation, Search } from 'lucide-react'
+import { Deck } from './Deck'
 
 const VIEWS = ['decision', 'facts', 'gaps', 'brief'] as const
 type View = (typeof VIEWS)[number]
@@ -51,6 +52,7 @@ function StudyApp({ study }: { study: Study }) {
     scrollTo({ top: 0 })
   }
   const [palette, setPalette] = useState(false)
+  const [deck, setDeck] = useState(false)
   const r = study.request
   const title = `${t.intent[r.intent] ?? r.intent} ${t.inCountry(r.country)}`
   const focusCriterion = (id: string) => {
@@ -70,6 +72,9 @@ function StudyApp({ study }: { study: Study }) {
                 className="tab" onClick={(e) => { e.preventDefault(); show(v) }}>{t.views[v]}</a>
             ))}
           </nav>
+          <button type="button" className="search-btn present-btn" onClick={() => setDeck(true)}>
+            <Presentation aria-hidden className="size-4" /><span>{t.present}</span>
+          </button>
           <button type="button" className="search-btn" onClick={() => setPalette(true)}>
             <Search aria-hidden className="size-4" />{t.searchBtn}<kbd>⌘K</kbd>
           </button>
@@ -96,8 +101,9 @@ function StudyApp({ study }: { study: Study }) {
         </div>
       </main>
       <FactSheet id={factId} onClose={() => setFactId(null)} />
-      <Palette open={palette} setOpen={setPalette} views={VIEWS.map((v) => ({ id: v, label: t.views[v] }))}
-        onView={(v) => show(v as View)} onCriterion={focusCriterion} />
+      <Palette open={palette} setOpen={setPalette} views={[...VIEWS.map((v) => ({ id: v, label: t.views[v] })), { id: 'present', label: t.present }]}
+        onView={(v) => (v === 'present' ? setDeck(true) : show(v as View))} onCriterion={focusCriterion} />
+      <Deck open={deck} setOpen={setDeck} />
     </StudyContext.Provider>
   )
 }

@@ -105,8 +105,9 @@ def build_markdown(ctx: dict) -> str:
             f"{decision['coverage']:.0%}", "",
             f"| {t['criterion']} | {t['weight']} | {t['score']} | {t['basis']} | {t['facts']} |",
             "|---|---|---|---|---|"]
+    names = _criterion_names(req["intent"], lang)
     for c in decision["criteria"]:
-        name = c["name"] + (" ⚑" if c["dealbreaker"] else "")
+        name = names.get(c["id"], c["name"]) + (" ⚑" if c["dealbreaker"] else "")
         score = "n/a" if c["score"] is None else str(c["score"])
         facts = f"[{', '.join(c['fact_ids'])}]" if c["fact_ids"] else "—"
         out.append(f"| {name} | {c['weight']:.0%} | {score} | {_esc_cell(c['rationale'])} | {facts} |")
@@ -203,6 +204,13 @@ APP_KEYS = ("id", "section", "claim", "value", "value_max", "unit", "period", "s
             "publisher", "source_date", "source_type", "confidence", "confidence_reasons", "quote", "notes")
 
 
+def _criterion_names(intent: str, lang: str) -> dict:
+    from mebrief.run import load_rubric
+
+    key = "name_fr" if lang == "fr" else "name"
+    return {c["id"]: c.get(key, c["name"]) for c in load_rubric(intent)["criteria"]}
+
+
 def _geo(geo: dict | None, lang: str) -> dict | None:
     if not geo:
         return None
@@ -217,7 +225,6 @@ def build_app(ctx: dict, markdown_text: str, metrics: dict, label: str) -> str:
     from importlib.resources import files
     import json
 
-    from mebrief.run import load_rubric
     from mebrief.sections import BY_CODE
 
     req, lang = ctx["request"], ctx["request"]["lang"]
@@ -235,9 +242,8 @@ def build_app(ctx: dict, markdown_text: str, metrics: dict, label: str) -> str:
         "sections": {code: s.title(lang) for code, s in BY_CODE.items()},
         "geo": _geo(ctx["country"].get("geo"), lang),
     }
-    if lang == "fr":
-        names = {c["id"]: c.get("name_fr", c["name"]) for c in load_rubric(req["intent"])["criteria"]}
-        data["decision"]["criteria"] = [c | {"name": names.get(c["id"], c["name"])} for c in data["decision"]["criteria"]]
+    names = _criterion_names(req["intent"], lang)
+    data["decision"]["criteria"] = [c | {"name": names.get(c["id"], c["name"])} for c in data["decision"]["criteria"]]
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     template = files("mebrief").joinpath("templates/app.html").read_text()
     description = ("Étude d’implantation interactive : verdict, critères, faits sourcés et lacunes." if lang == "fr"

@@ -1,6 +1,17 @@
 import type { Recommendation } from './data'
 
 const fr = {
+  flipTitle: 'Ce qui fait basculer la décision', toGo: 'Pour passer en GO', toNoGo: 'Pour tomber en NO-GO', to: 'passe à',
+  pathHere: 'C’est le verdict actuel.', pathNone: 'Impossible en changeant les notes seules.',
+  pathSum: (points: number, n: number) => `${n} critère${n > 1 ? 's' : ''} à changer, ${points} point${points > 1 ? 's' : ''} au total.`,
+  flipLegend: 'Chaque case donne le verdict si l’on change seulement ce critère ; le cadre marque la note actuelle. Cliquez une case pour la tester.',
+  flowTitle: 'D’où viennent les preuves', flowLabel: (n: number) => `${n} citations de faits, des types de source vers les critères`,
+  flowHint: 'Survolez une source ou un critère pour isoler ses preuves, cliquez pour lister les faits.',
+  stype: { official: 'Officiel', intl_org: 'Organisation internationale', industry_body: 'Organisme professionnel', company: 'Entreprise', consultancy: 'Cabinet de conseil', press: 'Presse', other: 'Autre' } as Record<string, string>,
+  present: 'Présenter', deckLabel: 'Présentation de l’étude', deckHint: 'Flèches pour avancer ou reculer, Échap pour quitter.', prev: 'Diapositive précédente', next: 'Diapositive suivante',
+  sVerdict: 'Recommandation', sScore: (s: string, g: string) => `Note pondérée de ${s} sur 5, pour un seuil GO à ${g}.`,
+  sKey: 'Faits clés', sUnknown: 'Ce qu’on ne sait pas encore', sNext: 'Prochaines étapes',
+  sGaps: (g: number, c: number) => `${g} questions restent sans réponse et ${c} contradictions entre sources sont à trancher.`,
   views: { decision: 'Décision', facts: 'Faits', gaps: 'Lacunes', brief: 'Étude complète' },
   company: 'Entreprise', question: 'Question', colon: '\u00a0: ',
   intent: { PRODUCE: 'Produire', SELL: 'Vendre', BOTH: 'Produire et vendre' } as Record<string, string>,
@@ -37,6 +48,17 @@ const fr = {
 }
 
 const en: typeof fr = {
+  flipTitle: 'What flips the decision', toGo: 'To reach GO', toNoGo: 'To fall to NO-GO', to: 'moves to',
+  pathHere: 'This is the current verdict.', pathNone: 'Not possible by changing scores alone.',
+  pathSum: (points: number, n: number) => `${n} criteri${n > 1 ? 'a' : 'on'} to change, ${points} point${points > 1 ? 's' : ''} in all.`,
+  flipLegend: 'Each cell gives the verdict if only that criterion changes; the frame marks the current score. Click a cell to try it.',
+  flowTitle: 'Where the evidence comes from', flowLabel: (n: number) => `${n} fact citations, from source types to criteria`,
+  flowHint: 'Hover a source or a criterion to isolate its evidence, click to list the facts.',
+  stype: { official: 'Official', intl_org: 'International body', industry_body: 'Industry body', company: 'Company', consultancy: 'Consultancy', press: 'Press', other: 'Other' },
+  present: 'Present', deckLabel: 'Study presentation', deckHint: 'Arrows to move, Escape to leave.', prev: 'Previous slide', next: 'Next slide',
+  sVerdict: 'Recommendation', sScore: (s: string, g: string) => `Weighted score of ${s} out of 5, against a GO threshold of ${g}.`,
+  sKey: 'Key facts', sUnknown: 'What we do not know yet', sNext: 'Next steps',
+  sGaps: (g: number, c: number) => `${g} questions are still unanswered and ${c} contradictions between sources need settling.`,
   views: { decision: 'Decision', facts: 'Facts', gaps: 'Gaps', brief: 'Full brief' },
   company: 'Company', question: 'Question', colon: ': ',
   intent: { PRODUCE: 'Produce', SELL: 'Sell', BOTH: 'Produce and sell' },

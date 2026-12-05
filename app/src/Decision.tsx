@@ -5,6 +5,8 @@ import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { Criterion } from './data'
 import { decide, recKey } from './decide'
+import { EvidenceFlow } from './EvidenceFlow'
+import { Flip } from './Flip'
 import { Globe } from './Globe'
 import { FactId, fmt, pct, useStudy } from './study'
 
@@ -71,6 +73,8 @@ export function Decision({ goTo }: { goTo: (view: 'gaps') => void }) {
         </section>
       </div>
 
+      <Flip crit={crit} onScore={(i, score) => set(i, { score })} />
+
       <div className="grid-two">
         <section className="card" aria-labelledby="chart-h">
           <h2 id="chart-h" className="card-title">{t.chart}</h2>
@@ -102,6 +106,8 @@ export function Decision({ goTo }: { goTo: (view: 'gaps') => void }) {
         {study.geo && <Globe />}
         </div>
       </div>
+
+      <EvidenceFlow />
 
       <section aria-labelledby="sim-h">
         <div className="sim-head">
