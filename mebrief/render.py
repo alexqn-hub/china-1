@@ -225,7 +225,10 @@ def build_app(ctx: dict, markdown_text: str, metrics: dict, label: str) -> str:
     }
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     template = files("mebrief").joinpath("templates/app.html").read_text()
+    description = ("Étude d’implantation interactive : verdict, critères, faits sourcés et lacunes." if lang == "fr"
+                   else "Interactive market entry study: verdict, criteria, sourced facts and gaps.")
     return (template.replace("__LANG__", lang)
-            .replace("__TITLE__", html.escape(f"{req['sector']} — {country}"))
+            .replace("__TITLE__", html.escape(f"{req['sector'].capitalize()}, {country}"))
+            .replace("__DESCRIPTION__", description)
             .replace("__BRIEF__", build_body(markdown_text, ctx["facts"], label))
             .replace("__DATA__", payload))

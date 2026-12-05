@@ -10,8 +10,5 @@ __pycache__/
 *.egg-info/
 dist/
 build/
-.hallmark/before/
-.hallmark/shots/
-.hallmark/*.json
-.hallmark/*.txt
+**/.hallmark/
 node_modules/

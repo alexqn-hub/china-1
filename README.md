@@ -108,7 +108,8 @@ In the HTML, each fact id is a link to its source, coloured by confidence (green
 red low). Annex A shows the scored criteria, annex B the 24 questions research could not answer,
 annex C the contradictions between sources, annex D the reviewer's open notes.
 
-`brief_app.html` is the same study as an interactive page, one self-contained file with no server:
+`brief_app.html` is the same study as an interactive page, one self-contained file with no server (React and
+shadcn/ui compiled into a single HTML file, source in [app/](app)):
 - **Decision**: change any criterion's score or weight and the verdict is recomputed with the same rule
   as the code, so a partner can test "what if supplier capacity is only 2/5?" (answer: NO-GO, it is a
   dealbreaker). Each criterion shows how solid its evidence is (high / medium / low facts).
@@ -166,6 +167,8 @@ B2B SaaS SELL) are next.
 mebrief/                       deterministic pipeline: schemas, sources, quality, decision, verify, render
 mebrief/rubrics/               GO / NO-GO criteria and weights per intent
 mebrief/countries/             country profiles
+mebrief/templates/app.html     compiled interactive page (built from app/)
+app/                           source of the interactive page: React, shadcn/ui, Tailwind, Vite
 examples/                      sample briefs with their facts
 logs/metrics.csv               one line per generated brief
 tests/                         offline tests
