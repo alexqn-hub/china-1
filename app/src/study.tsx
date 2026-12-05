@@ -33,7 +33,7 @@ export function FactSheet({ id, onClose }: { id: string | null; onClose: () => v
           <>
             <SheetHeader className="gap-3 p-6 pr-12">
               <div><FactId id={f.id} /></div>
-              <SheetTitle className="font-heading text-xl leading-snug font-semibold">{f.claim}</SheetTitle>
+              <SheetTitle className="font-heading text-lg leading-snug font-medium tracking-tight">{f.claim}</SheetTitle>
               <SheetDescription className="sr-only">{f.publisher}</SheetDescription>
             </SheetHeader>
             <div className="grid gap-5 px-6 pb-8">

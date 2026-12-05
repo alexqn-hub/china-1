@@ -110,13 +110,15 @@ annex C the contradictions between sources, annex D the reviewer's open notes.
 
 `brief_app.html` is the same study as an interactive page, one self-contained file with no server (React and
 shadcn/ui compiled into a single HTML file, source in [app/](app)):
-- **Decision**: change any criterion's score or weight and the verdict is recomputed with the same rule
+- **Decision**: the verdict with a live meter, the three conditions to clear first, a chart of the criteria, and
+  a simulator: change any criterion's score or weight and the verdict is recomputed with the same rule
   as the code, so a partner can test "what if supplier capacity is only 2/5?" (answer: NO-GO, it is a
   dealbreaker). Each criterion shows how solid its evidence is (high / medium / low facts).
 - **Facts**: all facts, searchable and filterable by section, confidence and verification status.
 - **Gaps**: unanswered questions and contradictions between sources.
 - **Full study**: the brief, where every citation opens the fact with its quote, source and the reasons
   for its confidence level.
+- **⌘K**: a command palette to jump to any view, criterion or fact.
 
 What the checks caught on this run, before any human read it:
 - 5 quotes that were not on their cited page. Two of them hid wrong figures: a setup time of "3–4

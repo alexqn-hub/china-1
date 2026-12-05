@@ -2,43 +2,51 @@ thresholds: {go: 3.75, conditional: 2.75, min_coverage: 0.7}
 criteria:
   - id: market_attractiveness
     name: Market size and growth
+    name_fr: Taille et croissance du marché
     weight: 0.20
     guide: Size of the addressable segment and its growth.
     sections: [MKT]
   - id: demand_fit
     name: Demand fit for the company's offer
+    name_fr: Adéquation de la demande à l’offre
     weight: 0.20
     dealbreaker: true
     guide: Purchasing power of the target segment, appetite for foreign / French offers, price positioning.
     sections: [DEM, MKT]
   - id: competitive_intensity
     name: Competitive room
+    name_fr: Espace concurrentiel
     weight: 0.15
     guide: 5 = fragmented market or clear gap; 1 = dominated by entrenched players.
     sections: [CMP]
   - id: regulatory_feasibility
     name: Regulatory feasibility
+    name_fr: Faisabilité réglementaire
     weight: 0.15
     dealbreaker: true
     guide: Ownership limits, licensing, product registration, data rules for the chosen mode.
     sections: [REG, ENT]
   - id: market_access_cost
     name: Market access cost
+    name_fr: Coût d’accès au marché
     weight: 0.10
     guide: Import duties, distribution margins, channel access, cost of the lightest viable entry mode.
     sections: [TAR, ENT, DEM]
   - id: operating_costs
     name: Operating costs
+    name_fr: Coûts d’exploitation
     weight: 0.05
     guide: Cost of a local team and premises if needed.
     sections: [OPX, LOC]
   - id: talent
     name: Talent availability
+    name_fr: Disponibilité des talents
     weight: 0.05
     guide: Sales, marketing and technical talent in the target city.
     sections: [OPX, LOC]
   - id: risk_profile
     name: Risk profile
+    name_fr: Profil de risque
     weight: 0.10
     guide: Payment, IP, regulatory change, FX. 5 = low risk.
     sections: [RSK]

@@ -43,6 +43,7 @@ export interface Study {
     coverage: number
     thresholds: { go: number; conditional: number; min_coverage: number }
     criteria: Criterion[]
+    drivers: string[]
   }
   facts: Fact[]
   gaps: { question_id: string; section: string; question: string; note: string; searched: string[] }[]

@@ -3,43 +3,51 @@ thresholds: {go: 3.75, conditional: 2.75, min_coverage: 0.7}
 criteria:
   - id: cost_advantage
     name: Landed cost advantage vs current sourcing
+    name_fr: Avantage de coût rendu face au sourcing actuel
     weight: 0.20
     guide: Labour, land, energy and logistics costs vs China (or current origin), net of duties.
     sections: [OPX, CN1, TAR]
   - id: supplier_ecosystem
     name: Supplier ecosystem and capacity
+    name_fr: Écosystème et capacité fournisseurs
     weight: 0.20
     dealbreaker: true
     guide: Enough capable suppliers at the required quality, volume and compliance level.
     sections: [CAP, SUP, LOC]
   - id: input_dependency
     name: Independence from Chinese inputs
+    name_fr: Indépendance vis-à-vis des intrants chinois
     weight: 0.10
     guide: 5 = inputs largely local or diversified; 1 = most inputs imported from China.
     sections: [CN1, SUP]
   - id: trade_access
     name: Trade access to target markets
+    name_fr: Accès aux marchés cibles
     weight: 0.15
     guide: Duties into the EU (and other markets) after FTAs, feasibility of meeting rules of origin, trade-defence exposure.
     sections: [TAR]
   - id: regulatory_feasibility
     name: Regulatory feasibility of the chosen entry mode
+    name_fr: Faisabilité réglementaire du mode d’entrée
     weight: 0.10
     dealbreaker: true
     guide: Licensing burden, ownership limits, time to operate for the lightest mode that meets the objective.
     sections: [REG, ENT]
   - id: infrastructure_logistics
     name: Infrastructure and logistics
+    name_fr: Infrastructures et logistique
     weight: 0.10
     guide: Ports, transit times to Europe, industrial parks, power reliability.
     sections: [LOC, OPX]
   - id: talent
     name: Labour and skills availability
+    name_fr: Disponibilité de la main-d’œuvre
     weight: 0.10
     guide: Availability of workers and technical / management staff, turnover, wage pressure.
     sections: [OPX, LOC]
   - id: risk_profile
     name: Risk profile
+    name_fr: Profil de risque
     weight: 0.05
     guide: Compliance (labour, ESG, origin fraud), political, FX, climate. 5 = low risk.
     sections: [RSK]

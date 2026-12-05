@@ -2,48 +2,57 @@ thresholds: {go: 3.75, conditional: 2.75, min_coverage: 0.7}
 criteria:
   - id: market_attractiveness
     name: Market size and growth
+    name_fr: Taille et croissance du marché
     weight: 0.10
     guide: Size and growth of the local addressable segment.
     sections: [MKT]
   - id: demand_fit
     name: Demand fit for the company's offer
+    name_fr: Adéquation de la demande à l’offre
     weight: 0.10
     guide: Purchasing power, appetite for foreign / French offers.
     sections: [DEM]
   - id: competitive_intensity
     name: Competitive room
+    name_fr: Espace concurrentiel
     weight: 0.10
     guide: 5 = fragmented market or clear gap.
     sections: [CMP]
   - id: cost_advantage
     name: Landed cost advantage vs current sourcing
+    name_fr: Avantage de coût rendu face au sourcing actuel
     weight: 0.15
     guide: Labour, land, logistics costs vs current origin, net of duties.
     sections: [OPX, CN1, TAR]
   - id: supplier_ecosystem
     name: Supplier ecosystem and capacity
+    name_fr: Écosystème et capacité fournisseurs
     weight: 0.15
     dealbreaker: true
     guide: Enough capable suppliers at the required quality, volume and compliance level.
     sections: [CAP, SUP]
   - id: trade_access
     name: Trade access
+    name_fr: Accès aux marchés
     weight: 0.10
     guide: Duties both ways, rules of origin feasibility.
     sections: [TAR]
   - id: regulatory_feasibility
     name: Regulatory feasibility
+    name_fr: Faisabilité réglementaire
     weight: 0.15
     dealbreaker: true
     guide: Licensing, ownership limits, time to operate.
     sections: [REG, ENT]
   - id: talent
     name: Labour and talent
+    name_fr: Main-d’œuvre et compétences
     weight: 0.05
     guide: Workers and commercial talent.
     sections: [OPX, LOC]
   - id: risk_profile
     name: Risk profile
+    name_fr: Profil de risque
     weight: 0.10
     guide: 5 = low risk.
     sections: [RSK]

@@ -20,12 +20,14 @@ contradictions as JSON).
 
 | File | Role |
 |---|---|
+| `src/Palette.tsx` | command palette (⌘K / Ctrl+K): views, criteria and every fact |
 | `src/decide.ts` | the GO / NO-GO rule, mirrored from `mebrief/decision.py` |
-| `src/Decision.tsx` | criteria you can re-score and re-weight, live verdict meter |
+| `src/Decision.tsx` | verdict and meter, conditions to clear, criteria chart, simulator to re-score and re-weight |
 | `src/Facts.tsx` | fact table with search and filters, kept in the URL (`#facts?conf=low`) |
 | `src/Gaps.tsx` | unanswered questions and contradictions |
 | `src/study.tsx` | fact ids and the fact sheet (quote, source, confidence and why) |
 | `src/index.css` | page styles on the design tokens in `tokens.css` |
 
-The design follows the [Hallmark](../.claude/skills/hallmark) skill (theme Cobalt, app-screen rules) and was
-checked with its linter.
+The design is dark, in the register of Linear and Vercel (Geist and Geist Mono, one blue accent, green / amber /
+red kept for confidence and verdict). It follows the [Hallmark](../.claude/skills/hallmark) rules for app screens
+and was checked with its linter.

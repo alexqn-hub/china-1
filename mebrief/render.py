@@ -208,6 +208,7 @@ def build_app(ctx: dict, markdown_text: str, metrics: dict, label: str) -> str:
     from importlib.resources import files
     import json
 
+    from mebrief.run import load_rubric
     from mebrief.sections import BY_CODE
 
     req, lang = ctx["request"], ctx["request"]["lang"]
@@ -217,12 +218,16 @@ def build_app(ctx: dict, markdown_text: str, metrics: dict, label: str) -> str:
         "request": {"sector": req["sector"], "company_profile": req["company_profile"],
                     "question": req.get("question"), "intent": req["intent"], "country": country},
         "decision": {k: ctx["decision"][k] for k in
-                     ("recommendation", "rule", "weighted_score", "coverage", "thresholds", "criteria")},
+                     ("recommendation", "rule", "weighted_score", "coverage", "thresholds", "criteria")}
+                    | {"drivers": [d["id"] for d in ctx["decision"].get("drivers", [])]},
         "facts": [{k: f.get(k) for k in APP_KEYS} | {"verification": {"quote": f["verification"]["quote"]}}
                   for f in ctx["facts"]],
         "gaps": ctx["gaps"], "contradictions": ctx["contradictions"], "metrics": metrics,
         "sections": {code: s.title(lang) for code, s in BY_CODE.items()},
     }
+    if lang == "fr":
+        names = {c["id"]: c.get("name_fr", c["name"]) for c in load_rubric(req["intent"])["criteria"]}
+        data["decision"]["criteria"] = [c | {"name": names.get(c["id"], c["name"])} for c in data["decision"]["criteria"]]
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     template = files("mebrief").joinpath("templates/app.html").read_text()
     description = ("Étude d’implantation interactive : verdict, critères, faits sourcés et lacunes." if lang == "fr"

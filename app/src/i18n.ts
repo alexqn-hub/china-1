@@ -2,10 +2,16 @@ import type { Recommendation } from './data'
 
 const fr = {
   views: { decision: 'Décision', facts: 'Faits', gaps: 'Lacunes', brief: 'Étude complète' },
-  company: 'Entreprise', question: 'Question', titleJoin: 'au',
+  company: 'Entreprise', question: 'Question', colon: '\u00a0: ',
+  intent: { PRODUCE: 'Produire', SELL: 'Vendre', BOTH: 'Produire et vendre' } as Record<string, string>,
+  inCountry: (c: string) => (/e$/.test(c) ? `en ${c}` : `au ${c}`),
+  study: 'Étude', searchBtn: 'Rechercher', conditions: 'Conditions à lever en priorité', chart: 'Critères, note sur 5',
+  chartLegend: 'Vert 4 et plus, ambre 3, rouge 2 et moins. Cliquez un critère pour l’ajuster.', evidenceTitle: 'Base factuelle',
+  gapsCount: 'Questions sans réponse', contraCount: 'Contradictions', simulator: 'Simulateur',
+  cmdPlaceholder: 'Chercher un fait, un critère, une vue…', cmdEmpty: 'Aucun résultat.', cmdViews: 'Vues', cmdCriteria: 'Critères', cmdFacts: 'Faits',
   weighted: 'note pondérée sur 5', coverage: 'Poids documenté', nfacts: 'Faits sourcés', verified: 'Citations vérifiées sur la page',
   reset: 'Revenir à l’étude', inBrief: 'étude :', changed: 'Simulation : les notes ou les poids diffèrent de l’étude.', weight: 'Poids',
-  criteria: 'Critères', criteriaHint: 'Changez une note ou un poids : le verdict se recalcule avec la règle de l’outil.',
+  criteria: 'Critères', criteriaHint: 'Changez une note ou un poids : le verdict et la jauge se recalculent avec la règle de l’outil.',
   evidence: 'Faits cités', high: 'élevée', medium: 'moyenne', low: 'faible',
   showRationale: 'Appréciation, condition et faits', condition: 'Condition', na: 'n/a', dealbreaker: 'éliminatoire',
   thresholdCond: 'conditionnel', thresholdGo: 'GO',
@@ -30,7 +36,13 @@ const fr = {
 
 const en: typeof fr = {
   views: { decision: 'Decision', facts: 'Facts', gaps: 'Gaps', brief: 'Full brief' },
-  company: 'Company', question: 'Question', titleJoin: 'in',
+  company: 'Company', question: 'Question', colon: ': ',
+  intent: { PRODUCE: 'Produce', SELL: 'Sell', BOTH: 'Produce and sell' },
+  inCountry: (c: string) => `in ${c}`,
+  study: 'Study', searchBtn: 'Search', conditions: 'Conditions to clear first', chart: 'Criteria, score out of 5',
+  chartLegend: 'Green 4 and above, amber 3, red 2 and below. Click a criterion to adjust it.', evidenceTitle: 'Evidence base',
+  gapsCount: 'Unanswered questions', contraCount: 'Contradictions', simulator: 'Simulator',
+  cmdPlaceholder: 'Search a fact, a criterion, a view…', cmdEmpty: 'No results.', cmdViews: 'Views', cmdCriteria: 'Criteria', cmdFacts: 'Facts',
   weighted: 'weighted score out of 5', coverage: 'Weight documented', nfacts: 'Sourced facts', verified: 'Quotes verified on page',
   reset: 'Back to the brief', inBrief: 'brief:', changed: 'Simulation: scores or weights differ from the brief.', weight: 'Weight',
   criteria: 'Criteria', criteriaHint: 'Change a score or a weight: the verdict is recomputed with the tool’s rule.',

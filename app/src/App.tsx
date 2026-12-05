@@ -5,6 +5,8 @@ import { Facts, type Filters } from './Facts'
 import { FactSheet, StudyContext } from './study'
 import { Gaps } from './Gaps'
 import { strings } from './i18n'
+import { Palette } from './Palette'
+import { Search } from 'lucide-react'
 
 const VIEWS = ['decision', 'facts', 'gaps', 'brief'] as const
 type View = (typeof VIEWS)[number]
@@ -48,28 +50,40 @@ function StudyApp({ study }: { study: Study }) {
     setState((s) => ({ ...s, view }))
     scrollTo({ top: 0 })
   }
+  const [palette, setPalette] = useState(false)
   const r = study.request
-  const sector = r.sector.charAt(0).toUpperCase() + r.sector.slice(1)
+  const title = `${t.intent[r.intent] ?? r.intent} ${t.inCountry(r.country)}`
+  const focusCriterion = (id: string) => {
+    show('decision')
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(`.bar-row[data-id="${id}"]`)?.click())
+  }
 
   return (
     <StudyContext.Provider value={{ study, t, byId, open }}>
       <header className="bar">
         <div className="container">
-          <dl className="study-meta">
-            <dt>{t.company}</dt><dd>{r.company_profile}</dd>
-            {r.question && (<><dt>{t.question}</dt><dd>{r.question}</dd></>)}
-          </dl>
-          <h1 className="study-title">{sector} {t.titleJoin} {r.country}</h1>
-          <nav className="tabs-row" role="tablist" aria-label={t.views.brief}>
+          <span className="wordmark"><i aria-hidden />mebrief</span>
+          <span className="crumb">{t.study}, {title}</span>
+          <nav className="tabs-row" role="tablist" aria-label={title}>
             {VIEWS.map((v) => (
               <a key={v} href={`#${v}`} role="tab" id={`tab-${v}`} aria-controls={`view-${v}`} aria-selected={state.view === v}
                 className="tab" onClick={(e) => { e.preventDefault(); show(v) }}>{t.views[v]}</a>
             ))}
           </nav>
+          <button type="button" className="search-btn" onClick={() => setPalette(true)}>
+            <Search aria-hidden className="size-4" />{t.searchBtn}<kbd>⌘K</kbd>
+          </button>
         </div>
       </header>
       <main className="container view">
-        <div id="view-decision" role="tabpanel" aria-labelledby="tab-decision" hidden={state.view !== 'decision'}><Decision /></div>
+        <div className="page-head">
+          <h1>{title}</h1>
+          <dl className="study-meta">
+            <dt>{t.company}</dt><dd>{r.company_profile}</dd>
+            {r.question && (<><dt>{t.question}</dt><dd>{r.question}</dd></>)}
+          </dl>
+        </div>
+        <div id="view-decision" role="tabpanel" aria-labelledby="tab-decision" hidden={state.view !== 'decision'}><Decision goTo={show} /></div>
         <div id="view-facts" role="tabpanel" aria-labelledby="tab-facts" hidden={state.view !== 'facts'}>
           <Facts filters={state.filters} setFilters={(filters) => setState((s) => ({ ...s, filters }))} />
         </div>
@@ -82,7 +96,8 @@ function StudyApp({ study }: { study: Study }) {
         </div>
       </main>
       <FactSheet id={factId} onClose={() => setFactId(null)} />
+      <Palette open={palette} setOpen={setPalette} views={VIEWS.map((v) => ({ id: v, label: t.views[v] }))}
+        onView={(v) => show(v as View)} onCriterion={focusCriterion} />
     </StudyContext.Provider>
   )
 }
-
